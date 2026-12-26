@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slider-crank engine | Vansh Suri</title>
+  <meta name="description" content="A single-cylinder slider-crank engine in SolidWorks. Turn the crank and watch the piston move.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+  <style>
+    #engine canvas { touch-action: pan-y; }
+    #engine .pair { grid-template-columns: 1fr 1fr; }
+    #engine .picker button:disabled { opacity: .6; cursor: progress; }
+    #engine .hint { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); padding: .35rem .9rem; border-radius: 4px; background: #fff; color: var(--ink); font-size: 1rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
+    #engine .tags-on { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    #engine .tags-on button { position: absolute; transform: translateY(-50%); font: 600 .9375rem/1.2 Archivo, sans-serif; padding: .4rem .7rem; min-height: 1.75rem; color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 4px; white-space: nowrap; cursor: pointer; }
+    #engine .tags-on button:hover { background: var(--tag); }
+    #engine .tags-on button[aria-pressed=true] { background: var(--ink); color: #fff; }
+    @media (max-width: 64rem) { #engine .stage { order: -2; } #engine .info { order: -1; border-top: 0; min-height: 5.5rem; } }
+    @media (max-width: 44rem) { #engine .tags-on button { font-size: .8125rem; padding: .25rem .5rem; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="coded-projects.html">Coded projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1><span class="keep">Slider-crank</span> engine</h1>
+      <p>A small single-cylinder engine with a 50 mm bore and a 40 mm stroke. The piston slides, the connecting rod swings, and the crankshaft turns.</p>
+    </div>
+  
+    <section class="panel" id="engine" aria-label="Interactive engine">
+      <div class="stage">
+        <img class="poster" src="images/slider-crank/turn-00.jpg" width="900" height="900" alt="Cutaway of the engine with the piston at the top of its stroke.">
+        <canvas aria-hidden="true"></canvas>
+        <p class="hint" data-hint>Drag the engine to turn it</p>
+        <div class="tags-on" data-parts hidden>
+          <button type="button" style="left:62%;top:12%" data-says="The cylinder the piston slides in. The fins give heat more surface to escape from.">Cylinder block</button>
+          <button type="button" style="right:55%;top:27%" data-says="Three thin rings that press on the cylinder wall and seal the small gap around the piston.">Piston rings</button>
+          <button type="button" style="left:58%;top:36%" data-says="Slides up and down. In a real engine, burning fuel pushes on its flat top.">Piston</button>
+          <button type="button" style="right:62%;top:37%" data-says="A hollow pin that joins the piston to the rod, so the rod can swing.">Wrist pin</button>
+          <button type="button" style="left:58%;top:48%" data-says="Links the piston to the crankshaft. It turns a straight push into a turning one.">Connecting rod</button>
+          <button type="button" style="left:60%;top:61%" data-says="The shaft that spins. The off-centre pin in the middle is what the rod pushes on.">Crankshaft</button>
+          <button type="button" style="right:54%;top:69%" data-says="Bolts onto the rod and clamps it around the crankshaft.">Rod cap</button>
+          <button type="button" style="left:63%;top:88%" data-says="The base. It holds the crankshaft from below and bolts to the block above.">Bedplate</button>
+        </div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>Run the engine</legend>
+          <div class="picker one"><button type="button" data-play disabled>Loading&hellip;</button></div>
+          <div class="picker two pair" role="group" aria-label="Speed">
+            <button type="button" data-speed="110" aria-pressed="true">Slow</button>
+            <button type="button" data-speed="35" aria-pressed="false">Fast</button>
+          </div>
+          <label class="slide"><span>Turn it by hand</span><output data-angle>0°</output><input type="range" data-crank min="0" max="350" step="10" value="0"></label>
+        </fieldset>
+        <fieldset><legend>Look closer</legend><div class="picker one">
+          <button type="button" data-shot="cut" aria-pressed="true">See inside</button>
+          <button type="button" data-shot="outside" aria-pressed="false">Outside</button>
+          <button type="button" data-shot="exploded" aria-pressed="false">Pull it apart</button>
+        </div></fieldset>
+      </div>
+      <p class="info" data-info><strong>Top of the stroke</strong><span>The piston stops for an instant, then heads back down.</span></p>
+    </section>
+  
+    <section class="block">
+      <h2>Made to go together</h2>
+      <dl class="facts">
+        <div><dt>Split connecting rod</dt><dd>The crankshaft is one piece, so a closed rod could never slide onto it. The big end splits and two M5 bolts hold the cap on.</dd></div>
+        <div><dt>Split crankcase</dt><dd>The block and bedplate meet at the middle of the crank, so the crank drops in before they're bolted together.</dd></div>
+        <div><dt>I-beam rod</dt><dd>Most of the metal sits at the edges, where it resists bending best.</dd></div>
+        <div><dt>Counterweights</dt><dd>They partly balance the crankpin and rod swinging on the other side.</dd></div>
+      </dl>
+    </section>
+  
+    <section class="block">
+      <h2>How tightly it fits</h2>
+      <p>Each moving joint has its own ISO fit. These are the smallest and largest gaps the tolerances allow.</p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Joint</th><th scope="col">Fit</th><th scope="col" class="num">Gap (mm)</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Piston in cylinder</td><td>49.95 h6 in 50 H7</td><td class="num">0.050 to 0.091</td><td>Aluminium grows as it heats up</td></tr>
+          <tr><td>Main bearings</td><td>25 F7/h6</td><td class="num">0.020 to 0.054</td><td>Room for an oil film</td></tr>
+          <tr><td>Rod on crankpin</td><td>22 F7/h6</td><td class="num">0.020 to 0.054</td><td>Room for an oil film</td></tr>
+          <tr><td>Wrist pin in rod</td><td>14 G6/h5</td><td class="num">0.006 to 0.025</td><td>Turns freely without knocking</td></tr>
+          <tr><td>Wrist pin in piston</td><td>14 H6/h5</td><td class="num">0.000 to 0.019</td><td>Snug, but can still turn</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  
+    <section class="block">
+      <h2>How it was checked</h2>
+      <ol class="steps three">
+        <li><h3>Nothing collides</h3><p>SolidWorks found no interference at any of 48 crank angles around a full turn.</p></li>
+        <li><h3>The check works</h3><p>Swapping in a piston 0.1 mm too big for the cylinder set it off, so a clean result means something.</p></li>
+        <li><h3>The motion is right</h3><p>The piston's position matches the slider-crank equation all the way round.</p></li>
+      </ol>
+      <a class="button" href="https://github.com/Vsuri3/slider-crank-engine/blob/main/drawings/SC-100_Drawings.pdf">See the drawings</a>
+      <a class="button" href="https://github.com/Vsuri3/slider-crank-engine">Get the SolidWorks files</a>
+    </section>
+  
+    <section class="block">
+      <h2>What it can't do yet</h2>
+      <ul class="plain">
+        <li>It hasn't been stress-tested, so there's no safe speed or load for it.</li>
+        <li>There's no cylinder head, valves or oil system. It shows the moving parts, not a running engine.</li>
+        <li>Bolt threads and the crankshaft's corner fillets aren't modelled.</li>
+      </ul>
+    </section>
+    <ul class="tags" aria-label="Made with"><li>SolidWorks</li><li>SolidWorks API</li><li>C#</li><li>Tolerancing</li></ul>
+    <a class="next" href="proarm.html"><span>Next project</span><b>ProArm</b><span>A powered prosthetic arm with 403 pieces and 23 joints.</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script>
+  // Interactive engine: 36 SolidWorks renders, one every 10 degrees of crank turn
+  (() => {
+    const box = document.getElementById('engine'), $ = s => box.querySelector(s), all = s => [...box.querySelectorAll(s)];
+    const stage = $('.stage'), canvas = $('canvas'), ctx = canvas.getContext('2d'), dial = $('[data-crank]'), play = $('[data-play]'), info = $('[data-info]'), hint = $('[data-hint]'), parts = $('[data-parts]');
+    const dir = 'images/slider-crank/', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const get = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = dir + src + '.jpg'; });
+    let turns = [], extra = {}, view = 'cut', deg = 0, timer = 0, left = 0, wait = 110, touched = false;
+
+    const say = (title, text) => { if (info.firstChild.textContent !== title) { info.replaceChildren(Object.assign(document.createElement('strong'), { textContent: title }), Object.assign(document.createElement('span'), { textContent: text })); } };
+    const draw = () => {
+      const pic = view === 'cut' ? turns[Math.round(deg / 10) % 36] : extra[view];
+      if (!pic) return;
+      const k = Math.min(devicePixelRatio || 1, 2), w = stage.clientWidth, h = stage.clientHeight, s = Math.min(w, h);
+      if (canvas.width !== Math.round(w * k) || canvas.height !== Math.round(h * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); }
+      ctx.setTransform(k, 0, 0, k, 0, 0); ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#f2c230'; ctx.fillRect(0, 0, w, h); ctx.drawImage(pic, (w - s) / 2, (h - s) / 2, s, s);
+      parts.style.width = parts.style.height = s + 'px';
+    };
+    const turnTo = d => {
+      deg = ((d % 360) + 360) % 360;
+      const n = Math.round(deg / 10) % 36 * 10, t = n * Math.PI / 180;
+      const mm = Math.abs(95 - 20 * Math.cos(t) - Math.sqrt(5625 - 400 * Math.sin(t) ** 2)).toFixed(0);
+      dial.value = n; $('[data-angle]').textContent = n + '°'; dial.setAttribute('aria-valuetext', n + ' degrees, piston ' + mm + ' millimetres down');
+      if (n === 0) say('Top of the stroke', 'The piston stops for an instant, then heads back down.');
+      else if (n < 180) say('Piston going down', 'It pushes the rod, and the rod turns the crankshaft.');
+      else if (n === 180) say('Bottom of the stroke', 'The piston has travelled its full 40 mm.');
+      else say('Piston going up', 'Now the spinning crankshaft pushes the piston back up.');
+      draw();
+    };
+    const stop = () => { clearTimeout(timer); timer = 0; play.textContent = 'Play'; };
+    const run = steps => {
+      stop(); left = steps; play.textContent = 'Pause';
+      const step = () => { turnTo(Math.round(deg / 10) * 10 + 10); if (--left > 0) timer = setTimeout(step, wait); else stop(); };
+      timer = setTimeout(step, wait);
+    };
+    const show = v => {
+      if (v !== 'cut') stop();
+      view = v; all('[data-shot]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.shot === v)));
+      parts.hidden = v !== 'exploded'; hint.hidden = touched || v !== 'cut'; canvas.style.cursor = v === 'cut' ? '' : 'default';
+      all('[data-parts] button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      if (v === 'cut') turnTo(deg);
+      else { v === 'outside' ? say('The finished engine', 'This is how it looks bolted together.') : say('All 18 pieces', 'Tap a name to see what that part does.'); draw(); }
+    };
+    const hands = () => { touched = true; hint.hidden = true; };
+
+    all('[data-shot]').forEach(b => b.addEventListener('click', () => show(b.dataset.shot)));
+    all('[data-parts] button').forEach(b => b.addEventListener('click', () => { all('[data-parts] button').forEach(o => o.setAttribute('aria-pressed', String(o === b))); say(b.textContent, b.dataset.says); }));
+    all('[data-speed]').forEach(b => b.addEventListener('click', () => { wait = +b.dataset.speed; all('[data-speed]').forEach(o => o.setAttribute('aria-pressed', String(o === b))); }));
+    dial.addEventListener('input', () => { const d = +dial.value; hands(); stop(); if (view !== 'cut') show('cut'); turnTo(d); });
+    play.addEventListener('click', () => { hands(); if (timer) return stop(); if (view !== 'cut') show('cut'); run(Infinity); });
+
+    let grab = null;
+    canvas.addEventListener('pointerdown', e => { if (view !== 'cut') return; hands(); stop(); grab = { x: e.clientX, d: deg }; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e => { if (grab) turnTo(grab.d + (e.clientX - grab.x) * 1.2); });
+    ['pointerup', 'pointercancel'].forEach(n => canvas.addEventListener(n, () => { grab = null; }));
+
+    Promise.all([Promise.all(Array.from({ length: 36 }, (_, i) => get('turn-' + String(i).padStart(2, '0')))), get('outside'), get('exploded')]).then(([t, o, x]) => {
+      turns = t; extra = { outside: o, exploded: x }; play.disabled = false; stop(); box.classList.add('ready'); show(view);
+      new ResizeObserver(draw).observe(stage);
+      // one slow turn the first time it's on screen, so people can see it moves
+      if (!still) new IntersectionObserver((seen, io) => { if (seen[0].isIntersecting) { io.disconnect(); if (!touched && view === 'cut') run(36); } }, { threshold: .4 }).observe(stage);
+    }).catch(() => { play.textContent = 'Animation didn\'t load'; hint.hidden = true; });
+  })();
+  </script>
+</body>
+</html>
