@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monty Hall Lab | Vansh Suri</title>
+  <meta name="description" content="Play the Monty Hall game against five different hosts, then watch 20,000 rounds settle on the right answer.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="coded-projects.html">Coded projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1>Monty Hall Lab</h1>
+      <p>One door hides a car and two hide goats. You pick one, the host opens another, and you might be offered a switch. Whether you should take it depends on the host.</p>
+    </div>
+  
+    <section class="panel game" aria-label="Play the game">
+      <div class="stage">
+        <div class="doors" id="doors"></div>
+        <p class="say" id="say" aria-live="polite"></p>
+        <div class="moves" id="moves"></div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>Choose a host</legend>
+          <div class="picker one" id="hosts"></div>
+          <p class="says" id="rule" aria-live="polite"></p>
+        </fieldset>
+      </div>
+      <p class="info" id="record"></p>
+    </section>
+  
+    <section class="block">
+      <h2>Now play it 20,000 times</h2>
+      <p id="why"></p>
+      <button type="button" class="button" id="run">Run it again</button>
+      <div class="chart" id="chart"></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Strategy</th><th class="num">Wins</th><th class="num">Counted</th><th class="num">Simulated</th><th class="num">Exact</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table></div>
+    </section>
+  
+    <section class="block">
+      <h2>Why switching works</h2>
+      <p>This is for the classic host, who knows where the car is, always shows a goat and always offers the switch.</p>
+      <ol class="steps three">
+        <li><h3>You're probably wrong</h3><p>Your first pick finds the car 1 time in 3. Staying only wins then.</p></li>
+        <li><h3>The host is stuck</h3><p>The other 2 times in 3 you're on a goat, so the host has to show you the only other goat.</p></li>
+        <li><h3>One door is left</h3><p>That door must have the car. Switching wins every time your first pick was wrong: 2 in 3.</p></li>
+      </ol>
+    </section>
+  
+    <section class="block">
+      <h2>Try it with more doors</h2>
+      <p>Say the host opens every door except yours and one other. The more doors there are, the more obvious the switch gets.</p>
+      <div class="many">
+        <label class="slide"><span>Doors</span><output id="many-n"></output><input type="range" id="many" min="3" max="100" value="30"></label>
+        <div class="tiny" id="tiny" aria-hidden="true"></div>
+        <p class="info" id="many-says" aria-live="polite"></p>
+      </div>
+    </section>
+  
+    <section class="block">
+      <h2>Same doors, different host</h2>
+      <p>You see the same thing on stage, a goat behind an open door, but the right move changes. These are from the Python version, with 200,000 rounds for each host.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Host</th><th>What they do</th><th class="num">Switching wins</th><th class="num">Simulated</th><th>Best move</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Classic</th><td>Knows where the car is and always shows a goat</td><td class="num">2/3</td><td class="num">66.6%</td><td>Switch</td></tr>
+          <tr><th scope="row">Biased</th><td>Opens the higher-numbered door whenever possible</td><td class="num">2/3</td><td class="num">66.6%</td><td>Switch</td></tr>
+          <tr><th scope="row">Forgetful</th><td>Opens a door at random and happens to show a goat</td><td class="num">1/2</td><td class="num">49.9%</td><td>Either</td></tr>
+          <tr><th scope="row">Devious</th><td>Only offers a switch when you're already right</td><td class="num">0</td><td class="num">0%</td><td>Stay</td></tr>
+          <tr><th scope="row">Generous</th><td>Only offers a switch when you're wrong</td><td class="num">1</td><td class="num">100%</td><td>Switch</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  
+    <section class="block code">
+      <div>
+        <h2>How it checks itself</h2>
+        <p>Every host is written twice. One version lists the exact chance of each thing the host could do. The other just acts it out, one random round at a time.</p>
+        <p>The solver only uses the first and the simulator only uses the second. If I got either one wrong, the two answers wouldn't match and the tests would fail.</p>
+      </div>
+      <figure>
+        <pre tabindex="0"><code>class ForgetfulHost(Host):
+
+    # exact: every set of doors is equally likely
+    def distribution(self, game, car, pick):
+        return _uniform_subsets(
+            game.others(pick), game.opened)
+
+    # simulated: open some doors without looking
+    def act(self, game, car, pick, rng):
+        doors = rng.sample(
+            game.others(pick), game.opened)
+        return Action(tuple(sorted(doors)))</code></pre>
+        <figcaption>The forgetful host, from the Python code (lightly trimmed).</figcaption>
+      </figure>
+    </section>
+  
+    <section class="block">
+      <h2>Why I made it</h2>
+      <p>There's an episode of Brooklyn Nine-Nine where the characters argue about this puzzle. I'd been thinking about it since I was a kid, and I finally wanted to simulate it and see the answer for myself. It's my starter project before moving on to bigger things.</p>
+    </section>
+    <ul class="tags" aria-label="Made with"><li>Python</li><li>JavaScript</li><li>Monte Carlo simulation</li><li>Bayes' theorem</li></ul>
+    <a class="next" href="proarm.html"><span>From the workshop</span><b>ProArm</b><span>A powered prosthetic arm with 403 pieces and 23 joints.</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script src="monty-hall.js"></script>
+</body>
+</html>

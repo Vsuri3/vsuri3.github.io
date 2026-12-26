@@ -152,6 +152,43 @@ figcaption { margin-top: .75rem; font-size: 1rem; }
 footer { border-top: 1px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; padding-block: 2rem; }
 
+/* Monty Hall */
+.game .stage { display: grid; align-content: center; justify-items: center; gap: 1.5rem; padding: 2.5rem 1.5rem 2rem; overflow: visible; }
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 10rem)); gap: clamp(.9rem, 3.5vw, 2.25rem); justify-content: center; width: 100%; }
+.door { position: relative; aspect-ratio: 5 / 8; padding: 0; border: 0; border-radius: 4px; background: var(--ink); cursor: pointer; perspective: 45rem; font: inherit; }
+.door, .door:disabled { color: #fff; }
+.door:disabled { cursor: default; }
+.door .prize { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(2.5rem, 9vw, 4.5rem); }
+.door .panel-face { position: absolute; inset: 0; border-radius: 4px; background: var(--teal); color: #fff; display: grid; place-items: center; font-size: clamp(2rem, 7vw, 3.5rem); font-weight: 750; font-stretch: var(--wide); transform-origin: left; transition: transform .55s cubic-bezier(.3, .7, .3, 1); box-shadow: inset 0 0 0 .6rem var(--teal), inset 0 0 0 .8rem var(--ink); }
+.door .panel-face::after { content: ""; position: absolute; right: 1.15rem; top: 52%; width: .7rem; height: .7rem; border-radius: 50%; background: var(--yellow); }
+.door:not(:disabled):hover .panel-face { transform: rotateY(-12deg); }
+.door.open .panel-face { transform: rotateY(-80deg); }
+.door.picked { outline: 4px solid var(--ink); outline-offset: 5px; }
+.say { color: var(--ink); font-size: 1.1875rem; font-weight: 600; line-height: 1.4; text-align: center; text-wrap: balance; min-height: 2.8em; max-width: 34ch; margin-top: .5rem; }
+.moves { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; min-height: 3.1rem; }
+.moves button { font: inherit; font-weight: 600; line-height: 1.3; cursor: pointer; }
+.moves .button:not(.solid) { background: transparent; }
+.moves .button:not(.solid):hover { background: #ffffff66; }
+.game .info { min-height: 0; }
+.game .says { min-height: 5.8em; }
+#run:disabled { opacity: .5; cursor: default; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { font: 500 13px Archivo, system-ui, sans-serif; fill: var(--text); }
+.chart .name-end { font-size: 15px; font-weight: 700; fill: var(--ink); }
+.tip { position: absolute; top: .5rem; padding: .5rem .75rem; border-radius: 4px; background: var(--ink); color: #fff; font-size: .9375rem; line-height: 1.45; white-space: nowrap; pointer-events: none; }
+#results th { white-space: nowrap; }
+.key { display: inline-block; width: 1.1rem; height: 4px; border-radius: 2px; margin-right: .6rem; vertical-align: middle; }
+.many { width: 100%; display: grid; gap: 1.25rem; padding: 1.75rem; background: var(--yellow); border-radius: 8px; }
+.many .slide { color: var(--ink); font-weight: 600; max-width: 32rem; }
+.tiny { display: grid; grid-template-columns: repeat(25, minmax(0, 1.9rem)); gap: .4rem; min-height: 13rem; align-content: start; }
+.tiny i { aspect-ratio: 5 / 8; border-radius: 2px; background: var(--ink); position: relative; }
+.tiny i::before { content: ""; position: absolute; inset: 0; border-radius: 2px; background: var(--teal); transform-origin: left; }
+.tiny .gone::before { animation: swing .45s cubic-bezier(.3, .7, .3, 1) both; animation-delay: calc(var(--i) * 9ms + .25s); }
+.tiny .yours { outline: 3px solid var(--ink); outline-offset: 1px; }
+.tiny .yours::before { background: #fff; }
+@keyframes swing { to { transform: scaleX(.14); } }
+
 @media (max-width: 64rem) {
   .steps { grid-template-columns: 1fr 1fr; }
   .panel { grid-template-columns: 1fr; grid-template-rows: none; }
@@ -170,12 +207,20 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .feature .stage { height: 22rem; }
   .feature .bar { grid-template-columns: 1fr; padding: 1rem 1.5rem 1.5rem; }
 }
+@media (max-width: 64rem) {
+  .panel.game .stage { position: relative; height: auto; }
+  .game .says { min-height: 0; }
+}
 @media (max-width: 44rem) {
+  .tiny { grid-template-columns: repeat(10, minmax(0, 1.9rem)); }
+  .many { padding: 1.25rem; }
+  .tiny { min-height: 0; }
+  .block th, .block td { padding-right: .9rem; }
   .top .wrap { grid-template-columns: 1fr auto; padding-block: 1rem; }
   .top nav { grid-row: 2; grid-column: 1 / -1; gap: 1.5rem; }
   .steps, .steps.three { grid-template-columns: 1fr; }
   .controls, .panel .info { padding: 1.25rem; }
   .block { margin-top: 3.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: 1ms !important; animation-delay: 0s !important; } }
 .keep { white-space: nowrap; }
