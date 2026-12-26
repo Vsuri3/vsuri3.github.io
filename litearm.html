@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiteArm | Vansh Suri</title>
+  <meta name="description" content="A low-cost prosthetic arm with one motor, 45 different parts and one screw size.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1>LiteArm</h1>
+      <p>The ProArm has 142 different parts. This one asks how few you can get away with: it has 45, one motor, and mostly 3D-printed pieces.</p>
+    </div>
+  
+    <section class="viewer panel" data-viewer="lite" data-start="Elbow_30" aria-label="3D model">
+      <div class="stage" data-label="The LiteArm, a low-cost prosthetic arm.">
+        <img class="poster" src="images/litearm.webp" width="1400" height="900" alt="The LiteArm, a low-cost prosthetic arm.">
+        <div class="zoom"><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">&minus;</button></div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>Set the elbow</legend>
+          <label class="slide"><span>Locks every 30 degrees</span><output data-of="Elbow">0°</output><input type="range" data-joint="Elbow" min="0" max="90" step="30" value="0"></label>
+          <label class="slide"><span>Swing thumb</span><output data-of="Thumb swing">0°</output><input type="range" data-joint="Thumb swing" min="0" max="85" value="0"></label>
+          <label class="slide"><span>Turn wrist</span><output data-of="Wrist turn">0°</output><input type="range" data-joint="Wrist turn" min="-180" max="180" value="0"></label>
+        </fieldset>
+        <fieldset><legend>Look inside</legend>
+          <div class="picker two"><button type="button" data-covers aria-pressed="false">Lids off</button></div>
+          <label class="slide"><span>Pull it apart</span><input type="range" data-explode min="0" max="100" value="0"></label>
+          <div class="picker"><button type="button" data-look="whole" aria-pressed="true">Whole</button><button type="button" data-look="hand" aria-pressed="false">Hand</button><button type="button" data-look="brain" data-open aria-pressed="false">Electronics</button><button type="button" data-look="elbow" aria-pressed="false">Elbow</button></div>
+        </fieldset>
+      </div>
+      <p class="info" aria-live="polite">Drag to turn it. Click any part to see what it does.</p>
+    </section>
+  
+    <section class="block">
+      <h2>One motor, four fingers</h2>
+      <p>The motor pulls one cord. That cord pulls the middle of a bar, and each end of the bar pulls another bar with a finger on each side. If one finger touches something first, the bars tilt and the others keep closing.</p>
+      <p>So the hand wraps around odd shapes with no computer control.</p>
+      <button type="button" class="button" data-show="hand" data-open data-light="L_Balance_Bar_Main" data-ghost>Show the main bar</button>
+      <button type="button" class="button" data-show="hand" data-open data-light="L_Balance_Bar_Pair" data-ghost>Show the finger bars</button>
+    </section>
+  
+    <section class="block">
+      <h2>Easy to fix</h2>
+      <dl class="facts">
+        <div><dt>One finger design</dt><dd>All four fingers and the thumb are the same print. Push out one pin to swap it.</dd></div>
+        <div><dt>One screw size</dt><dd>Every screw in the arm is an M3 x 10.</dd></div>
+        <div><dt>No tools to open it</dt><dd>Two rubber bands hold the forearm lid on.</dd></div>
+        <div><dt>Hardware-store parts</dt><dd>The elbow axle is an M8 bolt, and the upper arm is a 32 mm pipe cut to length.</dd></div>
+      </dl>
+    </section>
+  
+    <section class="block">
+      <h2>What it can't do yet</h2>
+      <ul class="plain">
+        <li>It's an untested concept and isn't safe to wear.</li>
+        <li>The fingers are meant to bend at thin hinges. SolidWorks can't show that with rigid parts, so they stay straight here.</li>
+        <li>The wearer sets the thumb, wrist and elbow with their other hand.</li>
+      </ul>
+    </section>
+  
+    <section class="block parts">
+      <h2>Every part</h2>
+      <p>All 45 of them. Choose one to light it up inside the model.</p>
+      <label class="find">Filter the list <input type="search" placeholder="Try gear, sensor or brass" data-filter></label>
+      <p class="count" aria-live="polite" data-count>45 parts</p>
+      <div class="list" tabindex="0" role="region" aria-label="Parts list">
+        <div class="set"><h3>Hand</h3>
+          <button type="button" data-part="L_Palm" data-of="lite" aria-pressed="false"><b>Palm</b><span>ABS plastic</span><span class="n">1</span><span class="what">One-piece printed palm.</span></button>
+          <button type="button" data-part="L_Palm_Lid" data-of="lite" aria-pressed="false"><b>Palm lid</b><span>ABS plastic</span><span class="n">1</span><span class="what">Friction-fit lid over the balancing bars.</span></button>
+          <button type="button" data-part="L_Flex_Finger" data-of="lite" aria-pressed="false"><b>Flex finger</b><span>Nylon</span><span class="n">5</span><span class="what">One-piece finger with two living hinges. Same part for every finger and the thumb.</span></button>
+          <button type="button" data-part="L_Finger_Grip" data-of="lite" aria-pressed="false"><b>Finger grip</b><span>Silicone rubber</span><span class="n">15</span><span class="what">Stick-on rubber grip.</span></button>
+          <button type="button" data-part="L_Finger_Pin" data-of="lite" aria-pressed="false"><b>Finger pin</b><span>304 stainless steel</span><span class="n">5</span><span class="what">Push out to change a finger.</span></button>
+          <button type="button" data-part="L_Finger_Cord" data-of="lite" aria-pressed="false"><b>Finger cord</b><span>Nylon cord</span><span class="n">4</span><span class="what">Fishing line from the bar to a finger.</span></button>
+          <button type="button" data-part="L_Balance_Bar_Main" data-of="lite" aria-pressed="false"><b>Balance bar main</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Splits the motor's pull evenly between two finger pairs.</span></button>
+          <button type="button" data-part="L_Balance_Bar_Pair" data-of="lite" aria-pressed="false"><b>Balance bar pair</b><span>6061 aluminium</span><span class="n">2</span><span class="what">Shares the pull between two fingers.</span></button>
+          <button type="button" data-part="L_Balance_Cord" data-of="lite" aria-pressed="false"><b>Balance cord</b><span>Nylon cord</span><span class="n">2</span><span class="what">Joins the bars.</span></button>
+          <button type="button" data-part="L_Main_Cord_Hand" data-of="lite" aria-pressed="false"><b>Main cord hand</b><span>Nylon cord</span><span class="n">1</span><span class="what">Main cord inside the hand.</span></button>
+          <button type="button" data-part="L_Palm_Grip" data-of="lite" aria-pressed="false"><b>Palm grip</b><span>Silicone rubber</span><span class="n">1</span><span class="what">Stick-on palm rubber.</span></button>
+          <button type="button" data-part="L_Thumb_Bolt" data-of="lite" aria-pressed="false"><b>Thumb bolt</b><span>304 stainless steel</span><span class="n">1</span><span class="what">Hinge bolt; its tightness sets the thumb's friction.</span></button>
+          <button type="button" data-part="L_Thumb_Base" data-of="lite" aria-pressed="false"><b>Thumb base</b><span>ABS plastic</span><span class="n">1</span><span class="what">Swings by hand: side grip or across the palm.</span></button>
+          <button type="button" data-part="L_Thumb_Nut" data-of="lite" aria-pressed="false"><b>Thumb nut</b><span>304 stainless steel</span><span class="n">1</span><span class="what">Locking nut.</span></button>
+        </div>
+        <div class="set"><h3>Wrist</h3>
+          <button type="button" data-part="L_Wrist_FrictionKnob" data-of="lite" aria-pressed="false"><b>Wrist friction knob</b><span>Acetal plastic</span><span class="n">1</span><span class="what">Finger-tight knob: sets how stiffly the wrist turns.</span></button>
+          <button type="button" data-part="L_Wrist_Spigot" data-of="lite" aria-pressed="false"><b>Wrist spigot</b><span>Acetal plastic</span><span class="n">1</span><span class="what">Turns in the forearm by hand.</span></button>
+          <button type="button" data-part="L_Wrist_Clip" data-of="lite" aria-pressed="false"><b>Wrist clip</b><span>Alloy steel</span><span class="n">1</span><span class="what">Keeps the hand on; prise off to remove it.</span></button>
+        </div>
+        <div class="set"><h3>Forearm</h3>
+          <button type="button" data-part="L_Forearm_TopCap" data-of="lite" aria-pressed="false"><b>Forearm top cap</b><span>ABS plastic</span><span class="n">1</span><span class="what">Holds the wrist and the frame.</span></button>
+          <button type="button" data-part="L_Frame_Tray" data-of="lite" aria-pressed="false"><b>Frame tray</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Flat aluminium strip everything is fixed to.</span></button>
+          <button type="button" data-part="L_Grip_Motor" data-of="lite" aria-pressed="false"><b>Grip motor</b><span>Carbon steel</span><span class="n">1</span><span class="what">The only motor: a hobby servo-size gearmotor (envelope model).</span></button>
+          <button type="button" data-part="L_Motor_Strap" data-of="lite" aria-pressed="false"><b>Motor strap</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Bent strip over the motor.</span></button>
+          <button type="button" data-part="L_Grip_Spool" data-of="lite" aria-pressed="false"><b>Grip spool</b><span>Acetal plastic</span><span class="n">1</span><span class="what">Winds the main cord.</span></button>
+          <button type="button" data-part="L_Main_Cord_Forearm" data-of="lite" aria-pressed="false"><b>Main cord forearm</b><span>Nylon cord</span><span class="n">1</span><span class="what">Main cord from the spool to the wrist.</span></button>
+          <button type="button" data-part="L_Battery" data-of="lite" aria-pressed="false"><b>Battery</b><span>ABS plastic</span><span class="n">1</span><span class="what">Phone-style power bank (envelope model).</span></button>
+          <button type="button" data-part="L_Battery_Strap" data-of="lite" aria-pressed="false"><b>Battery strap</b><span>Rubber</span><span class="n">1</span><span class="what">Stretchy strap over the battery.</span></button>
+          <button type="button" data-part="L_Controller" data-of="lite" aria-pressed="false"><b>Controller</b><span>Epoxy</span><span class="n">1</span><span class="what">Small hobby controller board: squeeze muscle to close, relax to open.</span></button>
+          <button type="button" data-part="L_Standoff" data-of="lite" aria-pressed="false"><b>Standoff</b><span>Nylon</span><span class="n">4</span><span class="what">Lifts the board off the battery.</span></button>
+          <button type="button" data-part="L_Forearm_BackShell" data-of="lite" aria-pressed="false"><b>Forearm back shell</b><span>ABS plastic</span><span class="n">1</span><span class="what">Back half of the cover.</span></button>
+          <button type="button" data-part="L_Forearm_Lid" data-of="lite" aria-pressed="false"><b>Forearm lid</b><span>ABS plastic</span><span class="n">1</span><span class="what">Front lid: slide off the bands and lift.</span></button>
+          <button type="button" data-part="L_Rubber_Band" data-of="lite" aria-pressed="false"><b>Rubber band</b><span>Natural rubber</span><span class="n">2</span><span class="what">Holds the lid on. No tools needed.</span></button>
+        </div>
+        <div class="set"><h3>Elbow</h3>
+          <button type="button" data-part="L_Elbow_UpperPiece" data-of="lite" aria-pressed="false"><b>Elbow upper piece</b><span>Nylon</span><span class="n">1</span><span class="what">Elbow fork with a sleeve for the pipe.</span></button>
+          <button type="button" data-part="L_Elbow_LockPin" data-of="lite" aria-pressed="false"><b>Elbow lock pin</b><span>304 stainless steel</span><span class="n">1</span><span class="what">Pull, bend the elbow, push back in.</span></button>
+          <button type="button" data-part="L_Elbow_Wingnut" data-of="lite" aria-pressed="false"><b>Elbow wingnut</b><span>304 stainless steel</span><span class="n">1</span><span class="what">Tighten by hand.</span></button>
+          <button type="button" data-part="L_Elbow_ForearmPiece" data-of="lite" aria-pressed="false"><b>Elbow forearm piece</b><span>Nylon</span><span class="n">1</span><span class="what">Forearm end cap and elbow tongue, with a lock hole every 30 degrees.</span></button>
+          <button type="button" data-part="L_Elbow_Bolt" data-of="lite" aria-pressed="false"><b>Elbow bolt</b><span>304 stainless steel</span><span class="n">1</span><span class="what">Hardware-store M8 bolt as the elbow axle.</span></button>
+        </div>
+        <div class="set"><h3>Upper arm and socket</h3>
+          <button type="button" data-part="L_Upper_Pipe" data-of="lite" aria-pressed="false"><b>Upper pipe</b><span>6061 aluminium</span><span class="n">1</span><span class="what">32 mm pipe: cut to fit the wearer's arm length.</span></button>
+          <button type="button" data-part="L_Socket_Adapter" data-of="lite" aria-pressed="false"><b>Socket adapter</b><span>Nylon</span><span class="n">1</span><span class="what">Joins the pipe to the socket.</span></button>
+          <button type="button" data-part="L_Socket_Cup" data-of="lite" aria-pressed="false"><b>Socket cup</b><span>Nylon</span><span class="n">1</span><span class="what">Printed cup with open windows to save plastic and stay cool.</span></button>
+          <button type="button" data-part="L_Foam_Liner" data-of="lite" aria-pressed="false"><b>Foam liner</b><span>Rubber</span><span class="n">1</span><span class="what">Washable foam padding.</span></button>
+          <button type="button" data-part="L_EMG_Sensor" data-of="lite" aria-pressed="false"><b>EMG sensor</b><span>304 stainless steel</span><span class="n">2</span><span class="what">Two muscle sensors: one opens, one closes.</span></button>
+          <button type="button" data-part="L_Strap_Upper" data-of="lite" aria-pressed="false"><b>Strap upper</b><span>Nylon</span><span class="n">1</span><span class="what">Hook-and-loop strap.</span></button>
+          <button type="button" data-part="L_Buckle_Upper" data-of="lite" aria-pressed="false"><b>Buckle upper</b><span>ABS plastic</span><span class="n">1</span><span class="what">Plastic buckle.</span></button>
+          <button type="button" data-part="L_Strap_Lower" data-of="lite" aria-pressed="false"><b>Strap lower</b><span>Nylon</span><span class="n">1</span><span class="what">Hook-and-loop strap.</span></button>
+          <button type="button" data-part="L_Buckle_Lower" data-of="lite" aria-pressed="false"><b>Buckle lower</b><span>ABS plastic</span><span class="n">1</span><span class="what">Plastic buckle.</span></button>
+        </div>
+        <div class="set"><h3>Hardware</h3>
+          <button type="button" data-part="L_Screw_M3x10" data-of="lite" aria-pressed="false"><b>Screw M3x10</b><span>Alloy steel</span><span class="n">6</span><span class="what">Socket head screw M3x10. Threads not modelled.</span></button>
+        </div>
+      </div>
+    </section>
+    <ul class="tags" aria-label="Made with"><li>SolidWorks</li><li>SolidWorks API</li><li>C#</li><li>Design for 3D printing</li></ul>
+    <a class="next" href="first-arm.html"><span>Next project</span><b>The first arm</b><span>Where the other two came from.</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script src="models/lite.js"></script>
+  <script src="viewer.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

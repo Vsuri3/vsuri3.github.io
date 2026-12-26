@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vansh Suri</title>
+  <meta name="description" content="Projects by Vansh Suri, a first-year engineering student at Western University. Turn, bend and open a 403-piece prosthetic arm in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap home">
+    <div class="intro">
+      <h1>Hi, I'm Vansh.</h1>
+      <p>I'm a first-year engineering student at Western University, and this is where I keep my projects. They're mechanical assemblies made in SolidWorks, and you can turn, bend and open them right here.</p>
+    </div>
+  
+    <section class="feature viewer" data-viewer="pro" data-start="Grip_Relaxed" data-then="Grip_Power" data-room="0.72" aria-labelledby="proarm">
+      <div class="lead">
+        <h2 id="proarm">ProArm</h2>
+        <p>A powered prosthetic arm with 403 pieces and 23 joints.</p>
+        <a class="button solid" href="proarm.html">Explore the ProArm</a>
+      </div>
+      <div class="stage" data-label="The ProArm, a powered prosthetic arm, with its palm up.">
+        <img class="poster" src="images/proarm.webp" width="1400" height="900" alt="The ProArm, a powered prosthetic arm, with its palm up.">
+        <div class="zoom"><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">&minus;</button></div>
+      </div>
+      <div class="bar">
+        <div class="picker" role="group" aria-label="Choose a grip">
+          <button type="button" data-pose="Grip_Power" aria-pressed="false">Power grip</button>
+          <button type="button" data-pose="Grip_Key" aria-pressed="false">Key grip</button>
+          <button type="button" data-pose="Grip_Point" aria-pressed="false">Point</button>
+          <button type="button" data-pose="Wrist_Reach" aria-pressed="false">Reach</button>
+          <button type="button" data-covers aria-pressed="false">Covers off</button>
+        </div>
+        <p class="info" aria-live="polite">Drag to turn it. Click any part to see what it does.</p>
+      </div>
+    </section>
+  
+    <h2 class="more">More projects</h2>
+  
+    <!-- To add a project, copy one <article class="card"> block and change the words, link and picture. -->
+    <article class="card">
+      <div class="words">
+        <h3>Quick-release tools</h3>
+        <p class="sub">Twist the hand off, twist a tool on.</p>
+        <p>A bayonet wrist lock for the ProArm, with a carry hook, a handlebar clamp, a camera mount and a utensil holder that all share one plug.</p>
+        <ul class="tags" aria-label="Made with"><li>SolidWorks</li><li>Mechanism design</li></ul>
+        <a class="button" href="tools.html">Swap the tools</a>
+      </div>
+      <a class="pic" href="tools.html" tabindex="-1" aria-hidden="true"><img src="images/tools.webp" width="1400" height="900" loading="lazy" alt=""></a>
+    </article>
+  
+    <article class="card">
+      <div class="words">
+        <h3>LiteArm</h3>
+        <p class="sub">The same idea, made cheap and easy to fix.</p>
+        <p>One motor closes all four fingers through a set of balancing bars. It has 45 different parts, one screw size, and a lid held on by rubber bands.</p>
+        <ul class="tags" aria-label="Made with"><li>SolidWorks</li><li>Design for 3D printing</li></ul>
+        <a class="button" href="litearm.html">Open the LiteArm</a>
+      </div>
+      <a class="pic" href="litearm.html" tabindex="-1" aria-hidden="true"><img src="images/litearm.webp" width="1400" height="900" loading="lazy" alt=""></a>
+    </article>
+  
+    <article class="card">
+      <div class="words">
+        <h3>The first arm</h3>
+        <p class="sub">Where the other two came from.</p>
+        <p>A 143-piece arm with motors in the forearm that pull cords to curl the fingers. It was the starting point for the other two.</p>
+        <ul class="tags" aria-label="Made with"><li>SolidWorks</li><li>SolidWorks API</li><li>C#</li></ul>
+        <a class="button" href="first-arm.html">See what changed</a>
+      </div>
+      <a class="pic" href="first-arm.html" tabindex="-1" aria-hidden="true"><img src="images/first-arm-open.webp" width="1400" height="900" loading="lazy" alt=""></a>
+    </article>
+  
+    <section class="about" id="about">
+      <h2>About</h2>
+      <div>
+        <p>I'm in my first year of engineering at Western University in London, Ontario.</p>
+        <p>I design in SolidWorks and Onshape, and I hold Onshape certificates from PTC in sketching, part studios, parametric modelling and assemblies. I also write Python and Java.</p>
+        <p>Want to talk about a project? Email me at <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script src="models/pro.js"></script>
+  <script src="viewer.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

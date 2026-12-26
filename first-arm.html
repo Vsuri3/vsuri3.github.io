@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The first arm | Vansh Suri</title>
+  <meta name="description" content="The first version of the prosthetic arm: 71 different parts, 143 pieces, and what changed after it.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1>The first arm</h1>
+      <p>This is version one: motors in the forearm, cords to the fingers, and a geared elbow and wrist. It has 71 different parts and 143 pieces.</p>
+    </div>
+  
+    <section class="viewer panel" data-viewer="first" aria-label="3D model">
+      <div class="stage" data-label="The first version of the prosthetic arm.">
+        <img class="poster" src="images/first-arm.webp" width="1400" height="900" alt="The first version of the prosthetic arm.">
+        <div class="zoom"><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">&minus;</button></div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>Move it</legend>
+          <label class="slide"><span>Curl fingers</span><input type="range" data-curl min="0" max="100" value="0"></label>
+          <label class="slide"><span>Spin wrist</span><output data-of="Wrist spin">0°</output><input type="range" data-joint="Wrist spin" min="-180" max="180" value="0"></label>
+          <label class="slide"><span>Bend elbow</span><output data-of="Elbow">0°</output><input type="range" data-joint="Elbow" min="0" max="85" value="0"></label>
+        </fieldset>
+        <fieldset><legend>Look inside</legend>
+          <div class="picker two"><button type="button" data-covers aria-pressed="false">Covers off</button></div>
+          <label class="slide"><span>Pull it apart</span><input type="range" data-explode min="0" max="100" value="0"></label>
+          <div class="picker"><button type="button" data-look="whole" aria-pressed="true">Whole</button><button type="button" data-look="hand" aria-pressed="false">Hand</button><button type="button" data-look="winches" data-open aria-pressed="false">Winches</button><button type="button" data-look="elbow" aria-pressed="false">Elbow</button></div>
+        </fieldset>
+      </div>
+      <p class="info" aria-live="polite">Drag to turn it. Click any part to see what it does.</p>
+    </section>
+  
+    <section class="block">
+      <h2>What changed after it</h2>
+      <p>Two designs followed. The ProArm adds power, sensors and tools. The LiteArm strips the idea back.</p>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th>First arm</th><th><a href="proarm.html">ProArm</a></th><th><a href="litearm.html">LiteArm</a></th></tr></thead>
+        <tbody>
+          <tr><th>Different parts</th><td>71</td><td>142</td><td>45</td></tr>
+          <tr><th>Pieces</th><td>143</td><td>403</td><td>82</td></tr>
+          <tr><th>Motors</th><td>8</td><td>12</td><td>1</td></tr>
+          <tr><th>Muscle sensors</th><td>2</td><td>8</td><td>2</td></tr>
+          <tr><th>Fingers open with</th><td>Rubber straps</td><td>A spring in each joint</td><td>Bendy printed hinges</td></tr>
+          <tr><th>Thumb</th><td>Fixed at 40 degrees</td><td>Swings by motor</td><td>Swings by hand</td></tr>
+          <tr><th>Elbow turns on</th><td>Bronze bushings</td><td>Ball bearings</td><td>An M8 bolt</td></tr>
+          <tr><th>Hand comes off</th><td>With two screws</td><td>With a twist</td><td>With a clip</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  
+    <section class="block">
+      <h2>What it can't do</h2>
+      <ul class="plain">
+        <li>It's a learning design. It hasn't been checked for strength, and it isn't wearable.</li>
+        <li>The rubber straps are single pieces that can't bend with the joints, so they disappear here when the fingers curl.</li>
+        <li>The cords stop at the wrist. Their route to the fingertips wasn't finished.</li>
+      </ul>
+    </section>
+  
+    <section class="block parts">
+      <h2>Every part</h2>
+      <p>Choose a part to light it up inside the model.</p>
+      <label class="find">Filter the list <input type="search" placeholder="Try gear, sensor or brass" data-filter></label>
+      <p class="count" aria-live="polite" data-count>71 parts</p>
+      <div class="list" tabindex="0" role="region" aria-label="Parts list">
+        <div class="set"><h3>Hand</h3>
+          <button type="button" data-part="Screw_M3x10" data-of="first" aria-pressed="false"><b>Screw M3x10</b><span>Alloy steel</span><span class="n">10</span><span class="what">Socket head cap screw, M3 x 10. Modelled without thread detail.</span></button>
+          <button type="button" data-part="Screw_M3x6" data-of="first" aria-pressed="false"><b>Screw M3x6</b><span>Alloy steel</span><span class="n">4</span><span class="what">Socket head cap screw, M3 x 6. Modelled without thread detail.</span></button>
+          <button type="button" data-part="Palm_Chassis" data-of="first" aria-pressed="false"><b>Palm chassis</b><span>6061 aluminium</span><span class="n">1</span><span class="what">The backbone of the hand: carries all five digits, routes the tendons and bolts to the wrist.</span></button>
+          <button type="button" data-part="Palm_BackCover" data-of="first" aria-pressed="false"><b>Palm back cover</b><span>ABS plastic</span><span class="n">1</span><span class="what">Snap-flat lid on the back of the hand. Remove four screws to reach the tendon anchors.</span></button>
+          <button type="button" data-part="Palm_GripPad" data-of="first" aria-pressed="false"><b>Palm grip pad</b><span>Silicone rubber</span><span class="n">1</span><span class="what">Soft silicone pad so objects do not slip out of the palm.</span></button>
+          <button type="button" data-part="Thumb_Mount" data-of="first" aria-pressed="false"><b>Thumb mount</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Seats in the palm notch and sets the thumb at 40 degrees so it opposes the fingers.</span></button>
+          <button type="button" data-part="Finger_JointPin" data-of="first" aria-pressed="false"><b>Finger joint pin</b><span>304 stainless steel</span><span class="n">14</span><span class="what">3 mm stainless pin, the axle of every finger joint.</span></button>
+          <button type="button" data-part="Finger_GripPad" data-of="first" aria-pressed="false"><b>Finger grip pad</b><span>Silicone rubber</span><span class="n">14</span><span class="what">Grip pad on the palm side of each finger bone.</span></button>
+          <button type="button" data-part="Index_1_Proximal" data-of="first" aria-pressed="false"><b>Index 1 proximal</b><span>Nylon</span><span class="n">1</span><span class="what">Index finger, first bone (nearest the palm).</span></button>
+          <button type="button" data-part="Index_2_Middle" data-of="first" aria-pressed="false"><b>Index 2 middle</b><span>Nylon</span><span class="n">1</span><span class="what">Index finger, middle bone.</span></button>
+          <button type="button" data-part="Index_3_Distal" data-of="first" aria-pressed="false"><b>Index 3 distal</b><span>Nylon</span><span class="n">1</span><span class="what">Index fingertip. The tendon is tied off inside it.</span></button>
+          <button type="button" data-part="Index_ReturnStrap" data-of="first" aria-pressed="false"><b>Index return strap</b><span>Natural rubber</span><span class="n">1</span><span class="what">Elastic band on the back of the index finger: it straightens the finger when the tendon relaxes.</span></button>
+          <button type="button" data-part="Middle_1_Proximal" data-of="first" aria-pressed="false"><b>Middle 1 proximal</b><span>Nylon</span><span class="n">1</span><span class="what">Middle finger, first bone (nearest the palm).</span></button>
+          <button type="button" data-part="Middle_2_Middle" data-of="first" aria-pressed="false"><b>Middle 2 middle</b><span>Nylon</span><span class="n">1</span><span class="what">Middle finger, middle bone.</span></button>
+          <button type="button" data-part="Middle_3_Distal" data-of="first" aria-pressed="false"><b>Middle 3 distal</b><span>Nylon</span><span class="n">1</span><span class="what">Middle fingertip. The tendon is tied off inside it.</span></button>
+          <button type="button" data-part="Middle_ReturnStrap" data-of="first" aria-pressed="false"><b>Middle return strap</b><span>Natural rubber</span><span class="n">1</span><span class="what">Elastic band on the back of the middle finger: it straightens the finger when the tendon relaxes.</span></button>
+          <button type="button" data-part="Ring_1_Proximal" data-of="first" aria-pressed="false"><b>Ring 1 proximal</b><span>Nylon</span><span class="n">1</span><span class="what">Ring finger, first bone (nearest the palm).</span></button>
+          <button type="button" data-part="Ring_2_Middle" data-of="first" aria-pressed="false"><b>Ring 2 middle</b><span>Nylon</span><span class="n">1</span><span class="what">Ring finger, middle bone.</span></button>
+          <button type="button" data-part="Ring_3_Distal" data-of="first" aria-pressed="false"><b>Ring 3 distal</b><span>Nylon</span><span class="n">1</span><span class="what">Ring fingertip. The tendon is tied off inside it.</span></button>
+          <button type="button" data-part="Ring_ReturnStrap" data-of="first" aria-pressed="false"><b>Ring return strap</b><span>Natural rubber</span><span class="n">1</span><span class="what">Elastic band on the back of the ring finger: it straightens the finger when the tendon relaxes.</span></button>
+          <button type="button" data-part="Little_1_Proximal" data-of="first" aria-pressed="false"><b>Little 1 proximal</b><span>Nylon</span><span class="n">1</span><span class="what">Little finger, first bone (nearest the palm).</span></button>
+          <button type="button" data-part="Little_2_Middle" data-of="first" aria-pressed="false"><b>Little 2 middle</b><span>Nylon</span><span class="n">1</span><span class="what">Little finger, middle bone.</span></button>
+          <button type="button" data-part="Little_3_Distal" data-of="first" aria-pressed="false"><b>Little 3 distal</b><span>Nylon</span><span class="n">1</span><span class="what">Little fingertip. The tendon is tied off inside it.</span></button>
+          <button type="button" data-part="Little_ReturnStrap" data-of="first" aria-pressed="false"><b>Little return strap</b><span>Natural rubber</span><span class="n">1</span><span class="what">Elastic band on the back of the little finger: it straightens the finger when the tendon relaxes.</span></button>
+          <button type="button" data-part="Thumb_1_Proximal" data-of="first" aria-pressed="false"><b>Thumb 1 proximal</b><span>Nylon</span><span class="n">1</span><span class="what">Thumb, first bone.</span></button>
+          <button type="button" data-part="Thumb_2_Distal" data-of="first" aria-pressed="false"><b>Thumb 2 distal</b><span>Nylon</span><span class="n">1</span><span class="what">Thumb tip.</span></button>
+          <button type="button" data-part="Thumb_ReturnStrap" data-of="first" aria-pressed="false"><b>Thumb return strap</b><span>Natural rubber</span><span class="n">1</span><span class="what">Elastic return band for the thumb.</span></button>
+        </div>
+        <div class="set"><h3>Wrist</h3>
+          <button type="button" data-part="Wrist_HandFlange" data-of="first" aria-pressed="false"><b>Wrist hand flange</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Disc the hand bolts onto. It turns with the wrist shaft.</span></button>
+          <button type="button" data-part="Wrist_Shaft" data-of="first" aria-pressed="false"><b>Wrist shaft</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Rotation axle of the wrist; its shoulder presses on the bearing.</span></button>
+          <button type="button" data-part="Wrist_Bearing_InnerRace" data-of="first" aria-pressed="false"><b>Wrist bearing inner race</b><span>Alloy steel</span><span class="n">1</span><span class="what">Inner ring of the wrist ball bearing, with its ball groove.</span></button>
+          <button type="button" data-part="Wrist_Bearing_OuterRace" data-of="first" aria-pressed="false"><b>Wrist bearing outer race</b><span>Alloy steel</span><span class="n">1</span><span class="what">Outer ring of the wrist ball bearing.</span></button>
+          <button type="button" data-part="Wrist_Bearing_Ball" data-of="first" aria-pressed="false"><b>Wrist bearing ball</b><span>Alloy steel</span><span class="n">10</span><span class="what">3 mm bearing ball.</span></button>
+          <button type="button" data-part="Wrist_Gear_32T" data-of="first" aria-pressed="false"><b>Wrist gear 32T</b><span>Acetal plastic</span><span class="n">1</span><span class="what">32-tooth gear keyed to the wrist shaft. With the 12-tooth pinion it gives 2.67:1 reduction.</span></button>
+          <button type="button" data-part="Wrist_RetainingRing" data-of="first" aria-pressed="false"><b>Wrist retaining ring</b><span>Alloy steel</span><span class="n">1</span><span class="what">Stops the gear sliding off the shaft.</span></button>
+          <button type="button" data-part="Wrist_Pinion_12T" data-of="first" aria-pressed="false"><b>Wrist pinion 12T</b><span>Brass</span><span class="n">1</span><span class="what">Small driving gear on the wrist motor.</span></button>
+          <button type="button" data-part="Wrist_Motor" data-of="first" aria-pressed="false"><b>Wrist motor</b><span>Carbon steel</span><span class="n">1</span><span class="what">16 mm gearmotor that rotates the hand (envelope model).</span></button>
+          <button type="button" data-part="Wrist_MotorBracket" data-of="first" aria-pressed="false"><b>Wrist motor bracket</b><span>6061 aluminium</span><span class="n">1</span><span class="what">L bracket holding the wrist motor under the forearm bulkhead.</span></button>
+        </div>
+        <div class="set"><h3>Forearm</h3>
+          <button type="button" data-part="Forearm_DistalBulkhead" data-of="first" aria-pressed="false"><b>Forearm distal bulkhead</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Wrist-end frame plate and housing for the wrist bearing.</span></button>
+          <button type="button" data-part="Forearm_ProximalBulkhead" data-of="first" aria-pressed="false"><b>Forearm proximal bulkhead</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Elbow-end frame plate.</span></button>
+          <button type="button" data-part="Forearm_Spar" data-of="first" aria-pressed="false"><b>Forearm spar</b><span>7075-T6 aluminium</span><span class="n">4</span><span class="what">One of four rods that form the forearm skeleton; tapped at both ends.</span></button>
+          <button type="button" data-part="Tendon_GuidePlate" data-of="first" aria-pressed="false"><b>Tendon guide plate</b><span>Acetal plastic</span><span class="n">1</span><span class="what">Keeps the six tendons spaced apart so they cannot tangle.</span></button>
+          <button type="button" data-part="Forearm_MotorDeck" data-of="first" aria-pressed="false"><b>Forearm motor deck</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Central plate carrying the six finger motors, three per side.</span></button>
+          <button type="button" data-part="Finger_Motor" data-of="first" aria-pressed="false"><b>Finger motor</b><span>Carbon steel</span><span class="n">6</span><span class="what">Micro gearmotor, one per tendon (envelope model).</span></button>
+          <button type="button" data-part="Tendon_Spool" data-of="first" aria-pressed="false"><b>Tendon spool</b><span>Brass</span><span class="n">6</span><span class="what">Winds the tendon: the motor turns it and the finger curls.</span></button>
+          <button type="button" data-part="Tendon_Short" data-of="first" aria-pressed="false"><b>Tendon short</b><span>Nylon cord</span><span class="n">2</span><span class="what">Braided nylon cord from a spool toward the wrist. The routing through the wrist itself is not modelled.</span></button>
+          <button type="button" data-part="Tendon_Medium" data-of="first" aria-pressed="false"><b>Tendon medium</b><span>Nylon cord</span><span class="n">2</span><span class="what">Braided nylon cord from a spool toward the wrist. The routing through the wrist itself is not modelled.</span></button>
+          <button type="button" data-part="Tendon_Long" data-of="first" aria-pressed="false"><b>Tendon long</b><span>Nylon cord</span><span class="n">2</span><span class="what">Braided nylon cord from a spool toward the wrist. The routing through the wrist itself is not modelled.</span></button>
+          <button type="button" data-part="Controller_Board" data-of="first" aria-pressed="false"><b>Controller board</b><span>Epoxy</span><span class="n">1</span><span class="what">Microcontroller and motor drivers. Reads the muscle sensors and drives the motors.</span></button>
+          <button type="button" data-part="Battery_Pack" data-of="first" aria-pressed="false"><b>Battery pack</b><span>ABS plastic</span><span class="n">1</span><span class="what">Rechargeable lithium pack on the back of the deck (envelope model).</span></button>
+          <button type="button" data-part="Forearm_Shell_Lateral" data-of="first" aria-pressed="false"><b>Forearm shell lateral</b><span>ABS plastic</span><span class="n">1</span><span class="what">Thumb-side half of the outer forearm cover.</span></button>
+          <button type="button" data-part="Forearm_Shell_Medial" data-of="first" aria-pressed="false"><b>Forearm shell medial</b><span>ABS plastic</span><span class="n">1</span><span class="what">Little-finger-side half of the outer forearm cover.</span></button>
+        </div>
+        <div class="set"><h3>Elbow</h3>
+          <button type="button" data-part="Elbow_ForearmYoke" data-of="first" aria-pressed="false"><b>Elbow forearm yoke</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Fork on the forearm side of the elbow.</span></button>
+          <button type="button" data-part="Elbow_UpperClevis" data-of="first" aria-pressed="false"><b>Elbow upper clevis</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Fork on the upper-arm side; one ear extends back to carry the elbow motor.</span></button>
+          <button type="button" data-part="Elbow_Axle" data-of="first" aria-pressed="false"><b>Elbow axle</b><span>Alloy steel</span><span class="n">1</span><span class="what">10 mm axle the elbow swings on.</span></button>
+          <button type="button" data-part="Elbow_Bushing" data-of="first" aria-pressed="false"><b>Elbow bushing</b><span>Bearing bronze</span><span class="n">2</span><span class="what">Bronze plain bearing pressed into each clevis ear.</span></button>
+          <button type="button" data-part="Elbow_ThrustWasher" data-of="first" aria-pressed="false"><b>Elbow thrust washer</b><span>PTFE</span><span class="n">2</span><span class="what">Low friction spacer between the two forks.</span></button>
+          <button type="button" data-part="Elbow_GearSpacer" data-of="first" aria-pressed="false"><b>Elbow gear spacer</b><span>6061 aluminium</span><span class="n">2</span><span class="what">Centres the elbow gear between the yoke ears.</span></button>
+          <button type="button" data-part="Elbow_AxleRetainer" data-of="first" aria-pressed="false"><b>Elbow axle retainer</b><span>Alloy steel</span><span class="n">2</span><span class="what">Clip that keeps the axle in.</span></button>
+          <button type="button" data-part="Elbow_Gear_30T" data-of="first" aria-pressed="false"><b>Elbow gear 30T</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Large elbow gear, fixed to the forearm side. 2.5:1 reduction from the pinion.</span></button>
+          <button type="button" data-part="Elbow_Pinion_12T" data-of="first" aria-pressed="false"><b>Elbow pinion 12T</b><span>Brass</span><span class="n">1</span><span class="what">Elbow motor's driving gear.</span></button>
+          <button type="button" data-part="Elbow_Motor" data-of="first" aria-pressed="false"><b>Elbow motor</b><span>Carbon steel</span><span class="n">1</span><span class="what">18 mm gearmotor that bends the elbow (envelope model).</span></button>
+        </div>
+        <div class="set"><h3>Upper arm and socket</h3>
+          <button type="button" data-part="Screw_M3x16" data-of="first" aria-pressed="false"><b>Screw M3x16</b><span>Alloy steel</span><span class="n">4</span><span class="what">Socket head cap screw, M3 x 16. Modelled without thread detail.</span></button>
+          <button type="button" data-part="UpperArm_RotatorDisc" data-of="first" aria-pressed="false"><b>Upper arm rotator disc</b><span>Acetal plastic</span><span class="n">1</span><span class="what">Friction turntable so the forearm can be rotated inward or outward.</span></button>
+          <button type="button" data-part="UpperArm_Tube" data-of="first" aria-pressed="false"><b>Upper arm tube</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Structural pylon of the upper arm.</span></button>
+          <button type="button" data-part="UpperArm_ClampCollar" data-of="first" aria-pressed="false"><b>Upper arm clamp collar</b><span>6061 aluminium</span><span class="n">2</span><span class="what">Split collar that clamps the tube; used at both ends.</span></button>
+          <button type="button" data-part="Socket_AdapterPlate" data-of="first" aria-pressed="false"><b>Socket adapter plate</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Joins the socket to the tube.</span></button>
+          <button type="button" data-part="Socket_Shell" data-of="first" aria-pressed="false"><b>Socket shell</b><span>Nylon 6</span><span class="n">1</span><span class="what">Rigid cup that fits over the residual limb. A real one is moulded from a cast of the wearer.</span></button>
+          <button type="button" data-part="Socket_Liner" data-of="first" aria-pressed="false"><b>Socket liner</b><span>Silicone rubber</span><span class="n">1</span><span class="what">Soft sleeve against the skin, with windows for the two muscle sensors.</span></button>
+          <button type="button" data-part="EMG_Sensor" data-of="first" aria-pressed="false"><b>EMG sensor</b><span>304 stainless steel</span><span class="n">2</span><span class="what">Electrode that picks up muscle signals; one over biceps, one over triceps.</span></button>
+          <button type="button" data-part="Socket_Strap" data-of="first" aria-pressed="false"><b>Socket strap</b><span>Nylon</span><span class="n">1</span><span class="what">Band that tightens the socket on the arm.</span></button>
+          <button type="button" data-part="Strap_Buckle" data-of="first" aria-pressed="false"><b>Strap buckle</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Buckle for the socket strap.</span></button>
+        </div>
+      </div>
+    </section>
+    <ul class="tags" aria-label="Made with"><li>SolidWorks</li><li>SolidWorks API</li><li>C#</li></ul>
+    <a class="next" href="proarm.html"><span>Next project</span><b>ProArm</b><span>A powered arm with 403 pieces and 23 joints.</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script src="models/first.js"></script>
+  <script src="viewer.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

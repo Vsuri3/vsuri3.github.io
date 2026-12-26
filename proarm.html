@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProArm | Vansh Suri</title>
+  <meta name="description" content="A powered prosthetic arm in SolidWorks: 142 different parts, 403 pieces, 23 joints. Bend it, open it and look at every part in 3D.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1>ProArm</h1>
+      <p>A powered prosthetic arm, designed for someone who has lost an arm above the elbow. It has 142 different parts, 403 pieces and 23 joints.</p>
+    </div>
+  
+    <section class="viewer panel" data-viewer="pro" data-start="Grip_Relaxed" aria-label="3D model">
+      <div class="stage" data-label="The ProArm, a powered prosthetic arm, with its palm up.">
+        <img class="poster" src="images/proarm.webp" width="1400" height="900" alt="The ProArm, a powered prosthetic arm, with its palm up.">
+        <div class="zoom"><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">&minus;</button></div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>Pose</legend><div class="picker">
+          <button type="button" data-pose="Grip_Relaxed" data-says="Relaxed: a natural resting hand." aria-pressed="true">Relaxed</button>
+          <button type="button" data-pose="Grip_Power" data-says="Power: wraps around a bottle or handle." aria-pressed="false">Power</button>
+          <button type="button" data-pose="Grip_Key" data-says="Key: thumb against the side of the index finger, for keys, cards and zips." aria-pressed="false">Key</button>
+          <button type="button" data-pose="Grip_Point" data-says="Point: one finger out, for buttons and phones." aria-pressed="false">Point</button>
+          <button type="button" data-pose="Grip_Carry" data-says="Carry: hooked fingers for bags, wrist bent back." aria-pressed="false">Carry</button>
+          <button type="button" data-pose="Wrist_Reach" data-says="Reach: wrist and elbow bent, hand open." aria-pressed="false">Reach</button>
+        </div><p class="says" aria-live="polite">Relaxed: a natural resting hand.</p></fieldset>
+        <fieldset><legend>Move it yourself</legend>
+          <label class="slide"><span>Curl fingers</span><input type="range" data-curl min="0" max="100" value="0"></label>
+          <label class="slide"><span>Swing thumb</span><output data-of="Thumb opposition">0°</output><input type="range" data-joint="Thumb opposition" min="0" max="90" value="0"></label>
+          <label class="slide"><span>Bend wrist</span><output data-of="Wrist bend">0°</output><input type="range" data-joint="Wrist bend" min="-50" max="50" value="0"></label>
+          <label class="slide"><span>Spin wrist</span><output data-of="Wrist spin">0°</output><input type="range" data-joint="Wrist spin" min="-180" max="180" value="0"></label>
+          <label class="slide"><span>Bend elbow</span><output data-of="Elbow">0°</output><input type="range" data-joint="Elbow" min="0" max="85" value="0"></label>
+        </fieldset>
+        <fieldset><legend>Look inside</legend>
+          <div class="picker two"><button type="button" data-covers aria-pressed="false">Covers off</button></div>
+          <label class="slide"><span>Pull it apart</span><input type="range" data-explode min="0" max="100" value="0"></label>
+          <div class="picker">
+            <button type="button" data-look="whole" aria-pressed="true">Whole</button><button type="button" data-look="hand" aria-pressed="false">Hand</button><button type="button" data-look="wrist" data-open aria-pressed="false">Wrist</button><button type="button" data-look="winches" data-open aria-pressed="false">Winches</button><button type="button" data-look="elbow" data-open aria-pressed="false">Elbow</button><button type="button" data-look="socket" aria-pressed="false">Socket</button>
+          </div>
+        </fieldset>
+      </div>
+      <p class="info" aria-live="polite">Drag to turn it. Click any part to see what it does.</p>
+    </section>
+  
+    <section class="block">
+      <h2>From muscle to grip</h2>
+      <ol class="steps">
+        <li><h3>A muscle tenses</h3><p>Eight sensors in the socket lining sit against the skin and pick up the signal.</p><button type="button" class="button" data-show="socket" data-open data-then="Grip_Relaxed" data-light="P_EMG_Sensor" data-ghost>Show me</button></li>
+        <li><h3>The arm picks a grip</h3><p>The main board in the forearm reads the pattern, chooses a grip and tells the motors what to do.</p><button type="button" class="button" data-show="brain" data-open data-then="Grip_Relaxed" data-light="P_Main_Controller" data-ghost>Show me</button></li>
+        <li><h3>Winches reel in cords</h3><p>Six small motors sit back to back on one plate. Each one winds a cord onto a brass drum.</p><button type="button" class="button" data-show="winches" data-open data-then="Grip_Relaxed" data-light="P_Winch_Spool">Show me</button></li>
+        <li><h3>Fingers curl</h3><p>The cords run along the palm side of the fingers. When a cord goes slack, a spiral spring in each joint opens the finger again.</p><button type="button" class="button" data-show="hand" data-then="Grip_Power" data-light="P_ReturnSpring">Show me</button></li>
+        <li><h3>The wearer feels it</h3><p>Force sensors behind the fingertip skin measure the grip, and two buzzers in the socket press that force back onto the arm.</p><button type="button" class="button" data-show="hand" data-then="Grip_Relaxed" data-light="P_ForceSensor" data-ghost>Show me</button></li>
+      </ol>
+    </section>
+  
+    <section class="block">
+      <h2>Twelve motors</h2>
+      <p>Move a slider above with the covers off and watch the gears: the small one turns at the real tooth ratio.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Moves</th><th class="num">Motors</th><th>Gear teeth</th><th class="num">Reduction</th></tr></thead>
+        <tbody>
+          <tr><td>Fingers and thumb curl</td><td class="num">6</td><td>None, each winds a cord</td><td class="num"></td></tr>
+          <tr><td>Thumb swing</td><td class="num">1</td><td>20 and 10</td><td class="num">2 to 1</td></tr>
+          <tr><td>Wrist bend</td><td class="num">1</td><td>None, the motor sits on the hinge</td><td class="num"></td></tr>
+          <tr><td>Wrist spin</td><td class="num">1</td><td>32 and 12</td><td class="num">2.67 to 1</td></tr>
+          <tr><td>Elbow</td><td class="num">2</td><td>30 and 12</td><td class="num">2.5 to 1</td></tr>
+          <tr><td>Upper arm rotation</td><td class="num">1</td><td>40 and 12</td><td class="num">3.33 to 1</td></tr>
+        </tbody>
+      </table></div>
+      <p>The elbow has two motors on one small gear, a spring that carries some of the forearm's weight, and a brake that clamps when the power goes out, so a heavy bag doesn't drop.</p>
+    </section>
+  
+    <section class="block code">
+      <div>
+        <h2>Built from code</h2>
+        <p>C# code drives SolidWorks to make every part, place it and add the joints. The dimensions live in the code, so changing a number and running it again rebuilds the part.</p>
+        <p>The code also puts the arm in each pose and lists any parts that overlap.</p>
+        <p>The model on this page is drawn from the same dimensions. That's why it has the same 403 pieces.</p>
+      </div>
+      <figure>
+        <pre tabindex="0"><code>static double[] ToothPts(int n, double m, double phase)
+{
+    double ro = m * (n + 2) / 2.0,    // tip radius
+           rr = m * (n - 2.5) / 2.0,  // root radius
+           a = 2 * Math.PI / n;       // angle per tooth
+    double[] p = new double[n * 8],
+             off = { -0.29, -0.13, 0.13, 0.29 },
+             rad = { rr, ro, ro, rr };
+    for (int k = 0; k &lt; n; k++)
+        for (int j = 0; j &lt; 4; j++)
+        {
+            double t = phase * Math.PI / 180 + k * a + off[j] * a;
+            p[8 * k + 2 * j]     = rad[j] * Math.Cos(t);
+            p[8 * k + 2 * j + 1] = rad[j] * Math.Sin(t);
+        }
+    return p;
+}</code></pre>  
+        <figcaption>Every gear in the arm comes from this function. It takes the number of teeth and their size.</figcaption>
+      </figure>
+    </section>
+  
+    <section class="block">
+      <h2>What it can't do yet</h2>
+      <ul class="plain">
+        <li>It's a concept. It hasn't been strength-tested or medically reviewed, and it isn't safe to wear.</li>
+        <li>The motors, battery and circuit boards are simple shapes that hold the space. The wiring isn't modelled, and neither is the cords' path through the wrist.</li>
+        <li>The thumb reaches the side of the index finger but not the fingertip. A true pinch needs a new thumb base.</li>
+      </ul>
+    </section>
+  
+    <section class="block parts">
+      <h2>Every part</h2>
+      <p>Choose a part to light it up inside the model.</p>
+      <label class="find">Filter the list <input type="search" placeholder="Try gear, sensor or brass" data-filter></label>
+      <p class="count" aria-live="polite" data-count>142 parts</p>
+      <div class="list" tabindex="0" role="region" aria-label="Parts list">
+        <div class="set"><h3>Fingers</h3>
+          <button type="button" data-part="P_JointPin" data-of="pro" aria-pressed="false"><b>Joint pin</b><span>304 stainless steel</span><span class="n">14</span><span class="what">3 mm axle of each finger joint.</span></button>
+          <button type="button" data-part="P_JointBushing" data-of="pro" aria-pressed="false"><b>Joint bushing</b><span>Bearing bronze</span><span class="n">14</span><span class="what">Bronze sleeve so joints wear a cheap part, not the bone.</span></button>
+          <button type="button" data-part="P_ReturnSpring" data-of="pro" aria-pressed="false"><b>Return spring</b><span>Alloy steel</span><span class="n">14</span><span class="what">Spiral spring that opens the joint when the tendon relaxes.</span></button>
+          <button type="button" data-part="P_JointAngleSensor" data-of="pro" aria-pressed="false"><b>Joint angle sensor</b><span>ABS plastic</span><span class="n">14</span><span class="what">Magnetic sensor cap that measures the joint angle.</span></button>
+          <button type="button" data-part="P_FingerArmor" data-of="pro" aria-pressed="false"><b>Finger armor</b><span>ABS plastic</span><span class="n">9</span><span class="what">Replaceable guard on the back of each bone.</span></button>
+          <button type="button" data-part="P_Fingernail" data-of="pro" aria-pressed="false"><b>Fingernail</b><span>304 stainless steel</span><span class="n">5</span><span class="what">Thin steel nail for coins, paper and packets.</span></button>
+          <button type="button" data-part="P_FingerPad" data-of="pro" aria-pressed="false"><b>Finger pad</b><span>Silicone rubber</span><span class="n">9</span><span class="what">Silicone grip pad.</span></button>
+          <button type="button" data-part="P_FingertipPad" data-of="pro" aria-pressed="false"><b>Fingertip pad</b><span>Silicone rubber</span><span class="n">5</span><span class="what">Fingertip skin; hollowed so it presses on the force sensor.</span></button>
+          <button type="button" data-part="P_ForceSensor" data-of="pro" aria-pressed="false"><b>Force sensor</b><span>Epoxy</span><span class="n">5</span><span class="what">Measures grip force at the fingertip so the hand does not crush things.</span></button>
+          <button type="button" data-part="P_TendonAnchor" data-of="pro" aria-pressed="false"><b>Tendon anchor</b><span>Brass</span><span class="n">5</span><span class="what">Barrel the tendon is tied to. Pull it out sideways to re-string a finger.</span></button>
+          <button type="button" data-part="P_Index_1_Proximal" data-of="pro" aria-pressed="false"><b>Index 1 proximal</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Index, proximal bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Index_2_Middle" data-of="pro" aria-pressed="false"><b>Index 2 middle</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Index, middle bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Index_3_Distal" data-of="pro" aria-pressed="false"><b>Index 3 distal</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Index, distal bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Middle_1_Proximal" data-of="pro" aria-pressed="false"><b>Middle 1 proximal</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Middle, proximal bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Middle_2_Middle" data-of="pro" aria-pressed="false"><b>Middle 2 middle</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Middle, middle bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Middle_3_Distal" data-of="pro" aria-pressed="false"><b>Middle 3 distal</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Middle, distal bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Ring_1_Proximal" data-of="pro" aria-pressed="false"><b>Ring 1 proximal</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Ring, proximal bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Ring_2_Middle" data-of="pro" aria-pressed="false"><b>Ring 2 middle</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Ring, middle bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Ring_3_Distal" data-of="pro" aria-pressed="false"><b>Ring 3 distal</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Ring, distal bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Little_1_Proximal" data-of="pro" aria-pressed="false"><b>Little 1 proximal</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Little, proximal bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Little_2_Middle" data-of="pro" aria-pressed="false"><b>Little 2 middle</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Little, middle bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Little_3_Distal" data-of="pro" aria-pressed="false"><b>Little 3 distal</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Little, distal bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Thumb_1_Proximal" data-of="pro" aria-pressed="false"><b>Thumb 1 proximal</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Thumb, proximal bone, machined aluminium.</span></button>
+          <button type="button" data-part="P_Thumb_2_Distal" data-of="pro" aria-pressed="false"><b>Thumb 2 distal</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Thumb, distal bone, machined aluminium.</span></button>
+        </div>
+        <div class="set"><h3>Palm</h3>
+          <button type="button" data-part="P_Thumb_Gear_20T" data-of="pro" aria-pressed="false"><b>Thumb gear 20T</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Swings the thumb across the palm.</span></button>
+          <button type="button" data-part="P_Thumb_Pinion_10T" data-of="pro" aria-pressed="false"><b>Thumb pinion 10T</b><span>Brass</span><span class="n">1</span><span class="what">Driven by the motor inside the palm.</span></button>
+          <button type="button" data-part="P_Thumb_Motor" data-of="pro" aria-pressed="false"><b>Thumb motor</b><span>Carbon steel</span><span class="n">1</span><span class="what">Micro gearmotor hidden in the palm for thumb opposition (envelope model)</span></button>
+          <button type="button" data-part="P_Palm_Chassis" data-of="pro" aria-pressed="false"><b>Palm chassis</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">One-piece machined hand frame.</span></button>
+          <button type="button" data-part="P_Palm_BackCover" data-of="pro" aria-pressed="false"><b>Palm back cover</b><span>ABS plastic</span><span class="n">1</span><span class="what">Lid over the hand electronics.</span></button>
+          <button type="button" data-part="P_Knuckle_Guard" data-of="pro" aria-pressed="false"><b>Knuckle guard</b><span>6061 aluminium</span><span class="n">4</span><span class="what">Knuckle armour.</span></button>
+          <button type="button" data-part="P_Palm_GripPad" data-of="pro" aria-pressed="false"><b>Palm grip pad</b><span>Silicone rubber</span><span class="n">1</span><span class="what">Palm skin with windows for the distance sensor and light.</span></button>
+          <button type="button" data-part="P_Palm_DistanceSensor" data-of="pro" aria-pressed="false"><b>Palm distance sensor</b><span>Epoxy</span><span class="n">1</span><span class="what">Sees an object before contact so the hand can pre-shape its grip.</span></button>
+          <button type="button" data-part="P_Palm_WorkLight" data-of="pro" aria-pressed="false"><b>Palm work light</b><span>Polycarbonate</span><span class="n">1</span><span class="what">LED for seeing what the hand is about to pick up.</span></button>
+          <button type="button" data-part="P_Hand_CircuitBoard" data-of="pro" aria-pressed="false"><b>Hand circuit board</b><span>Epoxy</span><span class="n">1</span><span class="what">Collects every finger sensor and talks to the forearm.</span></button>
+          <button type="button" data-part="P_Hand_Vibrator" data-of="pro" aria-pressed="false"><b>Hand vibrator</b><span>304 stainless steel</span><span class="n">1</span><span class="what">Buzzes to confirm a grip.</span></button>
+          <button type="button" data-part="P_Thumb_HingeBushing" data-of="pro" aria-pressed="false"><b>Thumb hinge bushing</b><span>Bearing bronze</span><span class="n">2</span><span class="what">Bronze bush in each thumb hinge arm.</span></button>
+          <button type="button" data-part="P_Thumb_Turret" data-of="pro" aria-pressed="false"><b>Thumb turret</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Rotating base of the thumb.</span></button>
+          <button type="button" data-part="P_Thumb_Axle" data-of="pro" aria-pressed="false"><b>Thumb axle</b><span>Alloy steel</span><span class="n">1</span><span class="what">Axle joining the thumb gear and turret.</span></button>
+          <button type="button" data-part="P_Thumb_Mount" data-of="pro" aria-pressed="false"><b>Thumb mount</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Sets the thumb at 40 degrees.</span></button>
+        </div>
+        <div class="set"><h3>Wrist</h3>
+          <button type="button" data-part="P_QuickRelease_Plug" data-of="pro" aria-pressed="false"><b>Quick release plug</b><span>7075-T6 aluminium</span><span class="n">5</span><span class="what">Bayonet plug. The hand and every tool have one: push in, twist, locked.</span></button>
+          <button type="button" data-part="P_QuickRelease_Socket" data-of="pro" aria-pressed="false"><b>Quick release socket</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Wrist side of the tool changer, also the moving half of the wrist hinge.</span></button>
+          <button type="button" data-part="P_QuickRelease_Collar" data-of="pro" aria-pressed="false"><b>Quick release collar</b><span>ABS plastic</span><span class="n">1</span><span class="what">Bright ring you grip to release a tool.</span></button>
+          <button type="button" data-part="P_ToolContact" data-of="pro" aria-pressed="false"><b>Tool contact</b><span>Brass</span><span class="n">4</span><span class="what">Spring contact carrying power and data across the tool changer.</span></button>
+          <button type="button" data-part="P_Wrist_Fork" data-of="pro" aria-pressed="false"><b>Wrist fork</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Carries the wrist hinge; spins on the forearm bearing.</span></button>
+          <button type="button" data-part="P_Wrist_HingeAxle" data-of="pro" aria-pressed="false"><b>Wrist hinge axle</b><span>Alloy steel</span><span class="n">1</span><span class="what">Axle for wrist bending.</span></button>
+          <button type="button" data-part="P_Wrist_BendMotor" data-of="pro" aria-pressed="false"><b>Wrist bend motor</b><span>Carbon steel</span><span class="n">1</span><span class="what">Flat motor that bends the wrist (envelope model).</span></button>
+          <button type="button" data-part="P_Wrist_BendBrake" data-of="pro" aria-pressed="false"><b>Wrist bend brake</b><span>Alloy steel</span><span class="n">1</span><span class="what">Holds the wrist angle with the motor off, saving battery.</span></button>
+          <button type="button" data-part="P_Wrist_Shaft" data-of="pro" aria-pressed="false"><b>Wrist shaft</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Spin axle of the wrist.</span></button>
+          <button type="button" data-part="P_Wrist_Bearing_InnerRace" data-of="pro" aria-pressed="false"><b>Wrist bearing inner race</b><span>Alloy steel</span><span class="n">1</span><span class="what">Inner ring of the bearing; turns with the moving side.</span></button>
+          <button type="button" data-part="P_Wrist_Bearing_OuterRace" data-of="pro" aria-pressed="false"><b>Wrist bearing outer race</b><span>Alloy steel</span><span class="n">1</span><span class="what">Outer ring of the bearing; stays with the housing.</span></button>
+          <button type="button" data-part="P_Wrist_Gear_32T" data-of="pro" aria-pressed="false"><b>Wrist gear 32T</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Turns the hand palm-up or palm-down.</span></button>
+          <button type="button" data-part="P_Wrist_Pinion_12T" data-of="pro" aria-pressed="false"><b>Wrist pinion 12T</b><span>Brass</span><span class="n">1</span><span class="what">Driven by the wrist spin motor.</span></button>
+          <button type="button" data-part="P_Wrist_SpinMotor" data-of="pro" aria-pressed="false"><b>Wrist spin motor</b><span>Carbon steel</span><span class="n">1</span><span class="what">16 mm gearmotor for wrist spin (envelope model)</span></button>
+          <button type="button" data-part="P_Wrist_RetainingRing" data-of="pro" aria-pressed="false"><b>Wrist retaining ring</b><span>Alloy steel</span><span class="n">1</span><span class="what">Keeps the gear on the shaft.</span></button>
+          <button type="button" data-part="P_Wrist_SlipRing" data-of="pro" aria-pressed="false"><b>Wrist slip ring</b><span>ABS plastic</span><span class="n">1</span><span class="what">Lets the wrist spin forever without twisting wires.</span></button>
+          <button type="button" data-part="P_Wrist_MotorBracket" data-of="pro" aria-pressed="false"><b>Wrist motor bracket</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Holds the spin motor.</span></button>
+        </div>
+        <div class="set"><h3>Forearm</h3>
+          <button type="button" data-part="P_Forearm_WristBulkhead" data-of="pro" aria-pressed="false"><b>Forearm wrist bulkhead</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Top frame plate and wrist bearing housing.</span></button>
+          <button type="button" data-part="P_Forearm_MidRing" data-of="pro" aria-pressed="false"><b>Forearm mid ring</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Stops the spars bowing under load.</span></button>
+          <button type="button" data-part="P_Forearm_ElbowBulkhead" data-of="pro" aria-pressed="false"><b>Forearm elbow bulkhead</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Bottom frame plate.</span></button>
+          <button type="button" data-part="P_Forearm_Spar" data-of="pro" aria-pressed="false"><b>Forearm spar</b><span>7075-T6 aluminium</span><span class="n">4</span><span class="what">Structural rod, tapped at both ends; four of them form the frame.</span></button>
+          <button type="button" data-part="P_StatusLightRing" data-of="pro" aria-pressed="false"><b>Status light ring</b><span>Polycarbonate</span><span class="n">1</span><span class="what">Glowing ring: battery level and active grip at a glance.</span></button>
+          <button type="button" data-part="P_Tendon_GuidePlate" data-of="pro" aria-pressed="false"><b>Tendon guide plate</b><span>Acetal plastic</span><span class="n">1</span><span class="what">Keeps the six tendons apart.</span></button>
+          <button type="button" data-part="P_Forearm_MotorDeck" data-of="pro" aria-pressed="false"><b>Forearm motor deck</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Spine plate for winches, electronics and battery; also spreads motor heat.</span></button>
+          <button type="button" data-part="P_Winch_Motor" data-of="pro" aria-pressed="false"><b>Winch motor</b><span>Carbon steel</span><span class="n">6</span><span class="what">Gearmotor that reels in one tendon (envelope model).</span></button>
+          <button type="button" data-part="P_Winch_Clamp" data-of="pro" aria-pressed="false"><b>Winch clamp</b><span>6061 aluminium</span><span class="n">6</span><span class="what">Two screws free a motor for replacement.</span></button>
+          <button type="button" data-part="P_Winch_Spool" data-of="pro" aria-pressed="false"><b>Winch spool</b><span>Brass</span><span class="n">6</span><span class="what">Drum the tendon winds onto.</span></button>
+          <button type="button" data-part="P_Winch_PositionMagnet" data-of="pro" aria-pressed="false"><b>Winch position magnet</b><span>Alloy steel</span><span class="n">6</span><span class="what">Shows the controller how far each tendon is pulled.</span></button>
+          <button type="button" data-part="P_Tendon_TensionSensor" data-of="pro" aria-pressed="false"><b>Tendon tension sensor</b><span>6061 aluminium</span><span class="n">6</span><span class="what">Feels tendon pull and warns if one snaps or slips.</span></button>
+          <button type="button" data-part="P_Tendon_Ferrule" data-of="pro" aria-pressed="false"><b>Tendon ferrule</b><span>PTFE</span><span class="n">6</span><span class="what">Slippery liner where the tendon passes the guide.</span></button>
+          <button type="button" data-part="P_Tendon_Short" data-of="pro" aria-pressed="false"><b>Tendon short</b><span>Nylon cord</span><span class="n">2</span><span class="what">Braided cord, drawn from its winch to the guide plate.</span></button>
+          <button type="button" data-part="P_Tendon_Medium" data-of="pro" aria-pressed="false"><b>Tendon medium</b><span>Nylon cord</span><span class="n">2</span><span class="what">Braided cord, drawn from its winch to the guide plate.</span></button>
+          <button type="button" data-part="P_Tendon_Long" data-of="pro" aria-pressed="false"><b>Tendon long</b><span>Nylon cord</span><span class="n">2</span><span class="what">Braided cord, drawn from its winch to the guide plate.</span></button>
+          <button type="button" data-part="P_Standoff_Low" data-of="pro" aria-pressed="false"><b>Standoff low</b><span>Brass</span><span class="n">4</span><span class="what">Lifts the main board off the deck.</span></button>
+          <button type="button" data-part="P_Standoff_High" data-of="pro" aria-pressed="false"><b>Standoff high</b><span>Brass</span><span class="n">4</span><span class="what">Stacks the motor driver above the main board.</span></button>
+          <button type="button" data-part="P_Main_Controller" data-of="pro" aria-pressed="false"><b>Main controller</b><span>Epoxy</span><span class="n">1</span><span class="what">Reads muscle signals, picks the grip and runs every motor.</span></button>
+          <button type="button" data-part="P_Motor_Driver" data-of="pro" aria-pressed="false"><b>Motor driver</b><span>Epoxy</span><span class="n">1</span><span class="what">Power stage for all motors.</span></button>
+          <button type="button" data-part="P_Driver_Heatsink" data-of="pro" aria-pressed="false"><b>Driver heatsink</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Finned cooler for the motor driver.</span></button>
+          <button type="button" data-part="P_Reserve_Battery" data-of="pro" aria-pressed="false"><b>Reserve battery</b><span>ABS plastic</span><span class="n">1</span><span class="what">Backup pack: keeps the hand alive while the main battery is swapped.</span></button>
+          <button type="button" data-part="P_Wireless_ChargeCoil" data-of="pro" aria-pressed="false"><b>Wireless charge coil</b><span>Brass</span><span class="n">1</span><span class="what">Charge by resting the arm on a pad.</span></button>
+          <button type="button" data-part="P_Hatch_Post" data-of="pro" aria-pressed="false"><b>Hatch post</b><span>Alloy steel</span><span class="n">2</span><span class="what">Steel post the hatch magnets grab.</span></button>
+          <button type="button" data-part="P_Forearm_Shell_ThumbSide" data-of="pro" aria-pressed="false"><b>Forearm shell thumb side</b><span>ABS plastic</span><span class="n">1</span><span class="what">Outer cover, thumb side, with cooling slots.</span></button>
+          <button type="button" data-part="P_Forearm_Shell_FarSide" data-of="pro" aria-pressed="false"><b>Forearm shell far side</b><span>ABS plastic</span><span class="n">1</span><span class="what">Outer cover, little-finger side, with charging port.</span></button>
+          <button type="button" data-part="P_Service_Hatch" data-of="pro" aria-pressed="false"><b>Service hatch</b><span>ABS plastic</span><span class="n">1</span><span class="what">Pulls off by hand: reach winches and electronics in seconds.</span></button>
+          <button type="button" data-part="P_Status_Display" data-of="pro" aria-pressed="false"><b>Status display</b><span>Epoxy</span><span class="n">1</span><span class="what">Small screen: battery, grip mode, faults.</span></button>
+          <button type="button" data-part="P_Mode_Button" data-of="pro" aria-pressed="false"><b>Mode button</b><span>Silicone rubber</span><span class="n">3</span><span class="what">Power, grip mode and lock buttons.</span></button>
+          <button type="button" data-part="P_Hatch_Magnet" data-of="pro" aria-pressed="false"><b>Hatch magnet</b><span>Alloy steel</span><span class="n">2</span><span class="what">Holds the hatch shut without tools.</span></button>
+          <button type="button" data-part="P_USB_Port" data-of="pro" aria-pressed="false"><b>USB port</b><span>Alloy steel</span><span class="n">1</span><span class="what">Wired charging and settings.</span></button>
+          <button type="button" data-part="P_Bumper_Wrist" data-of="pro" aria-pressed="false"><b>Bumper wrist</b><span>Rubber</span><span class="n">1</span><span class="what">Rubber ring that takes the knocks.</span></button>
+          <button type="button" data-part="P_Bumper_Elbow" data-of="pro" aria-pressed="false"><b>Bumper elbow</b><span>Rubber</span><span class="n">1</span><span class="what">Rubber ring that takes the knocks.</span></button>
+        </div>
+        <div class="set"><h3>Elbow</h3>
+          <button type="button" data-part="P_Elbow_ForearmYoke" data-of="pro" aria-pressed="false"><b>Elbow forearm yoke</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Fork bolted under the forearm.</span></button>
+          <button type="button" data-part="P_Elbow_Clevis" data-of="pro" aria-pressed="false"><b>Elbow clevis</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Upper fork; both ears reach back to hold a motor.</span></button>
+          <button type="button" data-part="P_Elbow_Bearing_InnerRace" data-of="pro" aria-pressed="false"><b>Elbow bearing inner race</b><span>Alloy steel</span><span class="n">2</span><span class="what">Inner ring of the bearing; turns with the moving side.</span></button>
+          <button type="button" data-part="P_Elbow_Bearing_OuterRace" data-of="pro" aria-pressed="false"><b>Elbow bearing outer race</b><span>Alloy steel</span><span class="n">2</span><span class="what">Outer ring of the bearing; stays with the housing.</span></button>
+          <button type="button" data-part="P_Elbow_Axle" data-of="pro" aria-pressed="false"><b>Elbow axle</b><span>Alloy steel</span><span class="n">1</span><span class="what">10 mm main axle; turns with the forearm.</span></button>
+          <button type="button" data-part="P_Elbow_Gear_30T" data-of="pro" aria-pressed="false"><b>Elbow gear 30T</b><span>Alloy steel</span><span class="n">1</span><span class="what">Hardened main elbow gear.</span></button>
+          <button type="button" data-part="P_Elbow_Pinion_12T" data-of="pro" aria-pressed="false"><b>Elbow pinion 12T</b><span>Alloy steel</span><span class="n">1</span><span class="what">Shared by both elbow motors.</span></button>
+          <button type="button" data-part="P_Elbow_Motor" data-of="pro" aria-pressed="false"><b>Elbow motor</b><span>Carbon steel</span><span class="n">2</span><span class="what">18 mm gearmotor; two of them double the lifting torque (envelope model)</span></button>
+          <button type="button" data-part="P_Elbow_Spacer" data-of="pro" aria-pressed="false"><b>Elbow spacer</b><span>6061 aluminium</span><span class="n">2</span><span class="what">Centres the gear.</span></button>
+          <button type="button" data-part="P_Elbow_ThrustWasher" data-of="pro" aria-pressed="false"><b>Elbow thrust washer</b><span>PTFE</span><span class="n">2</span><span class="what">Low-friction washer between forks.</span></button>
+          <button type="button" data-part="P_Elbow_AxleClip" data-of="pro" aria-pressed="false"><b>Elbow axle clip</b><span>Alloy steel</span><span class="n">2</span><span class="what">Keeps the axle in place.</span></button>
+          <button type="button" data-part="P_Elbow_LiftSpring" data-of="pro" aria-pressed="false"><b>Elbow lift spring</b><span>Alloy steel</span><span class="n">1</span><span class="what">Spiral spring that carries some of the forearm's weight.</span></button>
+          <button type="button" data-part="P_Elbow_BrakeDisc" data-of="pro" aria-pressed="false"><b>Elbow brake disc</b><span>304 stainless steel</span><span class="n">1</span><span class="what">Brake disc on the axle.</span></button>
+          <button type="button" data-part="P_Elbow_BrakeCaliper" data-of="pro" aria-pressed="false"><b>Elbow brake caliper</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Clamps on power loss, so a heavy bag never drops.</span></button>
+          <button type="button" data-part="P_Elbow_BrakeCoil" data-of="pro" aria-pressed="false"><b>Elbow brake coil</b><span>Brass</span><span class="n">1</span><span class="what">Electromagnet that releases the brake.</span></button>
+          <button type="button" data-part="P_Elbow_AngleSensor" data-of="pro" aria-pressed="false"><b>Elbow angle sensor</b><span>Epoxy</span><span class="n">1</span><span class="what">Reads the exact elbow angle.</span></button>
+          <button type="button" data-part="P_Elbow_BumpStop" data-of="pro" aria-pressed="false"><b>Elbow bump stop</b><span>Rubber</span><span class="n">2</span><span class="what">Rubber stop.</span></button>
+        </div>
+        <div class="set"><h3>Upper arm</h3>
+          <button type="button" data-part="P_Humeral_Housing" data-of="pro" aria-pressed="false"><b>Humeral housing</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Holds the upper-arm rotation bearing.</span></button>
+          <button type="button" data-part="P_Humeral_Rotor" data-of="pro" aria-pressed="false"><b>Humeral rotor</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Turntable under the elbow: swings the forearm across the body.</span></button>
+          <button type="button" data-part="P_Humeral_Bearing_InnerRace" data-of="pro" aria-pressed="false"><b>Humeral bearing inner race</b><span>Alloy steel</span><span class="n">1</span><span class="what">Inner ring of the bearing; turns with the moving side.</span></button>
+          <button type="button" data-part="P_Humeral_Bearing_OuterRace" data-of="pro" aria-pressed="false"><b>Humeral bearing outer race</b><span>Alloy steel</span><span class="n">1</span><span class="what">Outer ring of the bearing; stays with the housing.</span></button>
+          <button type="button" data-part="P_Bearing_Ball_3mm" data-of="pro" aria-pressed="false"><b>Bearing ball 3mm</b><span>Alloy steel</span><span class="n">40</span><span class="what">3 mm steel ball used in every large bearing.</span></button>
+          <button type="button" data-part="P_Humeral_Gear_40T" data-of="pro" aria-pressed="false"><b>Humeral gear 40T</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Turns the whole forearm.</span></button>
+          <button type="button" data-part="P_Humeral_Pinion_12T" data-of="pro" aria-pressed="false"><b>Humeral pinion 12T</b><span>Brass</span><span class="n">1</span><span class="what">Driven by the rotation motor.</span></button>
+          <button type="button" data-part="P_Humeral_Motor" data-of="pro" aria-pressed="false"><b>Humeral motor</b><span>Carbon steel</span><span class="n">1</span><span class="what">16 mm gearmotor for upper-arm rotation (envelope model)</span></button>
+          <button type="button" data-part="P_Humeral_RetainingRing" data-of="pro" aria-pressed="false"><b>Humeral retaining ring</b><span>Alloy steel</span><span class="n">1</span><span class="what">Keeps the gear on the hub.</span></button>
+          <button type="button" data-part="P_UpperArm_MidPlate" data-of="pro" aria-pressed="false"><b>Upper arm mid plate</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Shelf for the motor and pump.</span></button>
+          <button type="button" data-part="P_UpperArm_SocketPlate" data-of="pro" aria-pressed="false"><b>Upper arm socket plate</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Strong plate joining the frame to the socket.</span></button>
+          <button type="button" data-part="P_UpperArm_Spar" data-of="pro" aria-pressed="false"><b>Upper arm spar</b><span>7075-T6 aluminium</span><span class="n">4</span><span class="what">Structural rod, tapped at both ends; four of them form the frame.</span></button>
+          <button type="button" data-part="P_Battery_Cell_18650" data-of="pro" aria-pressed="false"><b>Battery cell 18650</b><span>Carbon steel</span><span class="n">4</span><span class="what">Standard rechargeable cell, sold everywhere.</span></button>
+          <button type="button" data-part="P_Battery_Holder" data-of="pro" aria-pressed="false"><b>Battery holder</b><span>ABS plastic</span><span class="n">2</span><span class="what">Spaces the four cells.</span></button>
+          <button type="button" data-part="P_Vacuum_Pump" data-of="pro" aria-pressed="false"><b>Vacuum pump</b><span>Carbon steel</span><span class="n">1</span><span class="what">Pulls a light vacuum so the socket never slips (envelope model).</span></button>
+          <button type="button" data-part="P_UpperArm_Shell_ThumbSide" data-of="pro" aria-pressed="false"><b>Upper arm shell thumb side</b><span>ABS plastic</span><span class="n">1</span><span class="what">Outer cover of the upper arm.</span></button>
+          <button type="button" data-part="P_UpperArm_Shell_FarSide" data-of="pro" aria-pressed="false"><b>Upper arm shell far side</b><span>ABS plastic</span><span class="n">1</span><span class="what">Outer cover of the upper arm.</span></button>
+        </div>
+        <div class="set"><h3>Socket</h3>
+          <button type="button" data-part="P_Socket_Shell" data-of="pro" aria-pressed="false"><b>Socket shell</b><span>Nylon 6</span><span class="n">1</span><span class="what">Rigid cup. A real one is shaped from a scan of the wearer.</span></button>
+          <button type="button" data-part="P_Socket_Liner" data-of="pro" aria-pressed="false"><b>Socket liner</b><span>Silicone rubber</span><span class="n">1</span><span class="what">Soft sleeve against the skin.</span></button>
+          <button type="button" data-part="P_EMG_Sensor" data-of="pro" aria-pressed="false"><b>EMG sensor</b><span>304 stainless steel</span><span class="n">8</span><span class="what">Muscle-signal electrode; eight of them recognise different grips.</span></button>
+          <button type="button" data-part="P_Touch_Buzzer" data-of="pro" aria-pressed="false"><b>Touch buzzer</b><span>Brass</span><span class="n">2</span><span class="what">Presses fingertip force back onto the skin, so you feel your grip.</span></button>
+          <button type="button" data-part="P_Fit_Dial" data-of="pro" aria-pressed="false"><b>Fit dial</b><span>ABS plastic</span><span class="n">1</span><span class="what">Twist to tighten the socket with one hand.</span></button>
+          <button type="button" data-part="P_Vacuum_Valve" data-of="pro" aria-pressed="false"><b>Vacuum valve</b><span>Brass</span><span class="n">1</span><span class="what">Press to let air in and take the arm off.</span></button>
+          <button type="button" data-part="P_Socket_Strap" data-of="pro" aria-pressed="false"><b>Socket strap</b><span>Nylon</span><span class="n">1</span><span class="what">Safety strap.</span></button>
+          <button type="button" data-part="P_Strap_Buckle" data-of="pro" aria-pressed="false"><b>Strap buckle</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Strap buckle.</span></button>
+        </div>
+        <div class="set"><h3>Tools</h3>
+          <button type="button" data-part="P_Tool_Hook" data-of="pro" aria-pressed="false"><b>Tool hook</b><span>7075-T6 aluminium</span><span class="n">1</span><span class="what">Carry hook for bags and buckets.</span></button>
+          <button type="button" data-part="P_Tool_Clamp_Body" data-of="pro" aria-pressed="false"><b>Tool clamp body</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Fixed half of the bike handlebar clamp (22 mm bar).</span></button>
+          <button type="button" data-part="P_Tool_Clamp_Cap" data-of="pro" aria-pressed="false"><b>Tool clamp cap</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Removable half. It releases with two bolts.</span></button>
+          <button type="button" data-part="P_Tool_Camera_Base" data-of="pro" aria-pressed="false"><b>Tool camera base</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Post for the camera platform.</span></button>
+          <button type="button" data-part="P_Tool_Camera_Plate" data-of="pro" aria-pressed="false"><b>Tool camera plate</b><span>6061 aluminium</span><span class="n">1</span><span class="what">Camera platform.</span></button>
+          <button type="button" data-part="P_Tool_Camera_Stud" data-of="pro" aria-pressed="false"><b>Tool camera stud</b><span>304 stainless steel</span><span class="n">1</span><span class="what">Standard 1/4 inch camera stud.</span></button>
+          <button type="button" data-part="P_Tool_Utensil_Sleeve" data-of="pro" aria-pressed="false"><b>Tool utensil sleeve</b><span>ABS plastic</span><span class="n">1</span><span class="what">Takes cutlery, a brush or a pen.</span></button>
+          <button type="button" data-part="P_Tool_Thumbscrew" data-of="pro" aria-pressed="false"><b>Tool thumbscrew</b><span>Brass</span><span class="n">1</span><span class="what">Finger-tight clamp screw.</span></button>
+        </div>
+        <div class="set"><h3>Hardware</h3>
+          <button type="button" data-part="P_Screw_M2x4" data-of="pro" aria-pressed="false"><b>Screw M2x4</b><span>Alloy steel</span><span class="n">30</span><span class="what">Socket head screw M2x4. Threads not modelled.</span></button>
+          <button type="button" data-part="P_Screw_M3x10" data-of="pro" aria-pressed="false"><b>Screw M3x10</b><span>Alloy steel</span><span class="n">26</span><span class="what">Socket head screw M3x10. Threads not modelled.</span></button>
+          <button type="button" data-part="P_Screw_M3x14" data-of="pro" aria-pressed="false"><b>Screw M3x14</b><span>Alloy steel</span><span class="n">6</span><span class="what">Socket head screw M3x14. Threads not modelled.</span></button>
+        </div>
+      </div>
+    </section>
+    <ul class="tags" aria-label="Made with"><li>SolidWorks</li><li>SolidWorks API</li><li>C#</li></ul>
+    <a class="next" href="tools.html"><span>Next project</span><b>Quick-release tools</b><span>Twist the hand off, twist a tool on.</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script src="models/pro.js"></script>
+  <script src="viewer.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
