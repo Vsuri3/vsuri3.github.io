@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Birthday Paradox Lab | Vansh Suri</title>
+  <meta name="description" content="Fill a room until two people share a birthday, then find a real hash collision the same way.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="coded-projects.html">Coded projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1>Birthday Paradox Lab</h1>
+      <p>People walk into a room one at a time. How many does it take before two of them share a birthday? It's a lot fewer than you'd think, and the same maths decides when two hashes collide.</p>
+    </div>
+  
+    <section class="panel game" aria-label="Fill a room">
+      <div class="stage">
+        <div class="year" id="year" aria-hidden="true"></div>
+        <p class="say" id="say" aria-live="polite"></p>
+        <div class="moves" id="moves"></div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>Choose a planet</legend>
+          <div class="picker one" id="planets"></div>
+          <p class="says" id="rule" aria-live="polite"></p>
+        </fieldset>
+      </div>
+      <p class="info" id="record"></p>
+    </section>
+  
+    <section class="block">
+      <h2>Now fill 20,000 rooms</h2>
+      <p id="why"></p>
+      <button type="button" class="button" id="run">Run it again</button>
+      <div class="chart" id="chart"></div>
+      <p class="legend"><span><span class="key" style="background:#007a9e"></span>Simulated</span><span><span class="key dashed"></span>Exact</span><span id="rooms"></span></p>
+      <div class="scroll"><table>
+        <thead><tr><th>People</th><th class="num">Pairs</th><th class="num">Simulated</th><th class="num">Exact</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table></div>
+    </section>
+  
+    <section class="block">
+      <h2>Why 23 is enough</h2>
+      <p>This is for Earth, with 365 days that are all equally likely.</p>
+      <ol class="steps three">
+        <li><h3>It's not about you</h3><p>Someone matching your birthday is rare. But any two people can match, so what counts is pairs.</p></li>
+        <li><h3>Pairs add up fast</h3><p>Each new person can match everyone already there. 23 people make 253 pairs, and each pair matches 1 time in 365.</p></li>
+        <li><h3>Dodging gets hard</h3><p>For no match, everyone has to miss every day that's taken. The chance of that drops to 49.3% at 23 people, so a match is 50.7%.</p></li>
+      </ol>
+    </section>
+  
+    <section class="block">
+      <h2>See every pair</h2>
+      <p>Each square is two people being compared. Add people and watch how much faster the squares grow. White squares are pairs who share a birthday.</p>
+      <div class="many pairs">
+        <label class="slide"><span>People</span><output id="people-n"></output><input type="range" id="people" min="2" max="60" value="23"></label>
+        <div class="grid" id="grid"></div>
+        <p class="info" id="pairs-says" aria-live="polite"></p>
+        <button type="button" class="button" id="reroll">New room</button>
+      </div>
+    </section>
+  
+    <section class="block">
+      <h2>Now find a hash collision</h2>
+      <p>A hash turns any text into a number that looks random. If two texts get the same one, that's a collision, which is just a shared birthday with more days. This runs real SHA-256 in your browser and keeps only the first few bits.</p>
+      <div class="many hunt">
+        <label class="slide"><span>Bits to match</span><output id="bits-n"></output><input type="range" id="bits" min="8" max="32" step="4" value="24"></label>
+        <p class="info" id="hunt-says" aria-live="polite"></p>
+        <ul class="found" id="found"></ul>
+        <button type="button" class="button solid" id="hunt">Find a collision</button>
+      </div>
+      <p>Going up 4 bits gives 16 times as many values, but it only takes about 4 times as many tries. That's the square root at work.</p>
+    </section>
+  
+    <section class="block">
+      <h2>How long should an ID be?</h2>
+      <p>If IDs are random, this is how many you can make before two of them are likely to be the same.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>ID</th><th class="num">Bits</th><th class="num">1 in a million chance</th><th class="num">50% chance</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Birthday</th><td class="num">8.5</td><td class="num">2</td><td class="num">23</td></tr>
+          <tr><th scope="row">7-digit git commit</th><td class="num">28</td><td class="num">24</td><td class="num">19,300</td></tr>
+          <tr><th scope="row">CRC-32 checksum</th><td class="num">32</td><td class="num">93</td><td class="num">77,200</td></tr>
+          <tr><th scope="row">64-bit hash</th><td class="num">64</td><td class="num">6.1 million</td><td class="num">5.1 billion</td></tr>
+          <tr><th scope="row">Random UUID</th><td class="num">122</td><td class="num">3.3 × 10<sup>15</sup></td><td class="num">2.7 × 10<sup>18</sup></td></tr>
+          <tr><th scope="row">SHA-256</th><td class="num">256</td><td class="num">4.8 × 10<sup>35</sup></td><td class="num">4.0 × 10<sup>38</sup></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  
+    <section class="block code">
+      <div>
+        <h2>No for loops</h2>
+        <p>The Python version does all of its maths on NumPy matrices. 200,000 rooms are one big matrix, with a row for each room and a column for each person.</p>
+        <p>Sorting every row puts equal birthdays side by side, so one comparison finds every match in every room. A test reads my code and fails if a loop sneaks into the maths.</p>
+        <p>On my laptop that takes about 0.35 seconds, and the same thing with loops takes 2.2.</p>
+      </div>
+      <figure>
+        <pre tabindex="0"><code>def first_match(birthdays):
+    people = birthdays.shape[-1]
+    order = np.argsort(
+        birthdays, axis=-1, kind="stable")
+    ranked = np.take_along_axis(
+        birthdays, order, axis=-1)
+
+    # equal birthdays are now neighbours
+    same = ranked[..., 1:] == ranked[..., :-1]
+    arrival = np.where(
+        same, order[..., 1:] + 1, people + 1)
+    return arrival.min(
+        axis=-1, initial=people + 1)</code></pre>
+        <figcaption>Finding the first match in every room at once, from the Python code (lightly trimmed).</figcaption>
+      </figure>
+    </section>
+    <ul class="tags" aria-label="Made with"><li>Python</li><li>NumPy</li><li>JavaScript</li><li>Monte Carlo simulation</li><li>Hashing</li></ul>
+    <a class="next" href="monty-hall.html"><span>Another coded project</span><b>Monty Hall Lab</b><span>Three doors, one car. Should you switch?</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script src="birthday-paradox.js"></script>
+</body>
+</html>
