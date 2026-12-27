@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack Lab | Vansh Suri</title>
+  <meta name="description" content="Play blackjack with a coach that knows the best move for every hand, solved from scratch, and learn to count cards.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="coded-projects.html">Coded projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1>Blackjack Lab</h1>
+      <p>Every hand in blackjack has a best move. I wrote a program that works them all out from scratch, and here it coaches you while you play.</p>
+    </div>
+
+    <section class="panel game" aria-label="Play blackjack">
+      <div class="stage felt">
+        <div class="table one">
+          <div class="hand"><h3>Dealer</h3><div class="cards" id="dealer-cards"></div><b class="total" id="dealer-total"></b></div>
+          <div class="mine" id="hands"></div>
+        </div>
+        <p class="say wide" id="say" aria-live="polite"></p>
+        <div class="moves" id="moves"></div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>The coach</legend>
+          <div class="picker one" id="hints"></div>
+          <p class="says" id="coach" aria-live="polite"></p>
+        </fieldset>
+        <div>
+          <label class="check"><input type="checkbox" id="show-count"> Show the card count</label>
+          <p class="hint" id="count" hidden></p>
+        </div>
+      </div>
+      <p class="info" id="record"></p>
+    </section>
+
+    <section class="block">
+      <h2>The best move for every hand</h2>
+      <p>This is basic strategy. I didn't copy it from a book. The program tries every card that could come next, for every hand, and picks the move that's worth the most. Tap a square to see what each move is worth on a $100 bet. The dealer's card runs along the top.</p>
+      <div class="grids" id="grids"></div>
+      <p class="legend"><span><span class="key mS"></span>Stand</span><span><span class="key mH"></span>Hit</span><span><span class="key mD"></span>Double</span><span><span class="key mP"></span>Split</span></p>
+      <div class="many"><div class="info" id="choice" aria-live="polite"></div></div>
+    </section>
+
+    <section class="block">
+      <h2>Does it really matter?</h2>
+      <p>Three players sit down for 100,000 hands. One follows the chart. One never takes a card that could bust. One plays exactly like the dealer. The dashed lines are what the C++ engine measured over 100 million hands.</p>
+      <button type="button" class="button" id="run">Run it again</button>
+      <div class="chart" id="chart"></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Player</th><th class="num">Result</th><th class="num">Cost per $100 bet</th><th class="num">Long run</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table></div>
+      <p>Copying the dealer looks fair, but the dealer goes last. If you both bust, you've already lost.</p>
+    </section>
+
+    <section class="block">
+      <h2>Four rules worth remembering</h2>
+      <ol class="steps four">
+        <li><h3>Split aces and 8s</h3><p>Two 8s make 16, the worst hand there is. Two hands starting with 8 lose a lot less.</p></li>
+        <li><h3>Never split 10s</h3><p>You already have 20. Splitting swaps a great hand for two ordinary ones.</p></li>
+        <li><h3>Let the dealer bust</h3><p>Against a 4, 5 or 6 the dealer busts about 40% of the time, so stand on 12 or more.</p></li>
+        <li><h3>Walk past 6 to 5</h3><p>A table that pays 6 to 5 for blackjack costs $1.36 more on every $100. That's three times what the chart costs you.</p></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2>Learn to count cards</h2>
+      <p>The dealt cards change the odds. When lots of small cards are gone, the shoe is full of tens and aces, and that's good for you. Counting is how you notice.</p>
+      <div class="many drill">
+        <div class="flash" id="flash"></div>
+        <div>
+          <label class="slide"><span>Speed</span><output id="speed-n"></output><input type="range" id="speed" min="0" max="2" value="0"></label>
+          <p class="info" id="drill-says" aria-live="polite"></p>
+          <div class="moves left" id="drill-moves"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What the count tells you</h2>
+      <p>This is your edge in percent at each true count, which is the count divided by the decks left. It comes from 300 million hands. The grey bars show how often each count comes up.</p>
+      <ul class="count-bars" id="count-bars"></ul>
+      <p>Betting 1 unit normally, up to 12 when the count is high, and changing a few moves to match it wins about 1.6 units per 100 hands. But a typical 100 hands swings by 39 units either way, so it takes a big bankroll and a lot of patience. Casinos can also ask counters to leave.</p>
+    </section>
+
+    <section class="block code">
+      <div>
+        <h2>Solving it from scratch</h2>
+        <p>The value of hitting depends on what you'd do with the next card, which depends on the card after that. The C++ solver follows every path to the end and remembers each hand it has already worked out. It fills in the whole chart in about 0.6 seconds.</p>
+        <p>I checked it two ways. A second solver in Python, for a shoe that never runs out, agrees when the C++ shoe gets big enough. And 200 million simulated rounds came out within 0.01% of the predicted result.</p>
+      </div>
+      <figure>
+        <pre tabindex="0"><code>Node n{stand_value(t), 0};
+for (int card = 1; card &lt;= 10; ++card) {
+    if (shoe_[card] &lt;= 0) continue;
+    Total next = t;
+    next.add(card);
+    const double p =
+        static_cast&lt;double&gt;(shoe_[card]) / left_;
+    if (next.bust()) { n.hit -= p; continue; }
+    take(card);
+    n.hit += p * play_on(next);
+    give(card);
+}
+seen_.emplace(key_, n);
+return n;</code></pre>
+        <figcaption>What standing and hitting are worth, from the C++ solver.</figcaption>
+      </figure>
+    </section>
+    <ul class="tags" aria-label="Made with"><li>C++</li><li>Python</li><li>JavaScript</li><li>Dynamic programming</li><li>Monte Carlo simulation</li></ul>
+    <a class="next" href="poker.html"><span>Another coded project</span><b>Poker Lab</b><span>All-in or fold?</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script src="cards.js"></script>
+  <script src="blackjack.js"></script>
+</body>
+</html>

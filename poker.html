@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poker Lab | Vansh Suri</title>
+  <meta name="description" content="Play all-in or fold against an unbeatable poker strategy, race any two hands, and find out how often to bluff.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="coded-projects.html">Coded projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1>Poker Lab</h1>
+      <p>When you're running out of chips, poker has a perfect strategy. Play against it here, race any two hands, and find out how often you should bluff.</p>
+    </div>
+
+    <section class="panel game" aria-label="Play all-in or fold">
+      <div class="stage felt">
+        <div class="table one">
+          <div class="hand" id="them-hand"><h3>Opponent</h3><div class="cards" id="them-cards"></div><span class="result" id="them-says"></span></div>
+          <div class="cards flop" id="board"></div>
+          <div class="hand" id="you-hand"><h3>You</h3><div class="cards" id="you-cards"></div><span class="result" id="you-says"></span></div>
+        </div>
+        <p class="say wide" id="say" aria-live="polite"></p>
+        <div class="moves" id="moves"></div>
+      </div>
+      <div class="controls">
+        <div><label class="slide"><span>Chips each</span><output id="stack-n"></output><input type="range" id="stack" min="2" max="25" value="10"></label></div>
+        <fieldset><legend>Who goes first?</legend><div class="picker one" id="seats"></div></fieldset>
+        <div><p class="small">The coach</p><p class="says" id="coach" aria-live="polite"></p></div>
+      </div>
+      <p class="info" id="record"></p>
+    </section>
+
+    <section class="block">
+      <h2>The strategy nobody can beat</h2>
+      <p>When two players are short on chips, poker comes down to one question: all-in or fold? There's a perfect answer for every hand. If you both play it, nobody can do better by changing anything. Move the slider and watch how the hands change.</p>
+      <div class="many ranger">
+        <div>
+          <label class="slide"><span>Chips each</span><output id="deep-n"></output><input type="range" id="deep" min="2" max="25" value="10"></label>
+          <div class="picker one" id="sides"></div>
+          <p class="info" id="range-says" aria-live="polite"></p>
+          <p class="small">An s means both cards share a suit, and an o means they don't.</p>
+        </div>
+        <div class="range" id="range"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Put any two hands against each other</h2>
+      <p>Tap two hands to race them. The number under each hand is how often it beats a random one. The race deals 200,000 boards in your browser, and the exact odds come from the C++ engine.</p>
+      <div class="racer">
+        <div class="heat" id="heat"></div>
+        <div class="track">
+          <div class="versus"><div><b id="pick0"></b><div class="cards" id="race0"></div></div><div><b id="pick1"></b><div class="cards" id="race1"></div></div></div>
+          <div class="cards flop" id="race-board"></div>
+          <div class="bar" id="bar"><span id="won0"></span><span id="won1"></span></div>
+          <p class="small" id="boards"></p>
+          <p class="info" id="exact"></p>
+          <button type="button" class="button" id="race">Race again</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>How often should you bluff?</h2>
+      <p>There's $100 in the pot and one bet left. Half the time you have a hand that always wins, and half the time one that always loses. You always bet the winners. How many of the losers should you bet too?</p>
+      <div class="many duo">
+        <div>
+          <label class="slide"><span>Your bet</span><output id="size-n"></output><input type="range" id="size" min="25" max="200" step="25" value="100"></label>
+          <label class="slide"><span>Losing hands you bluff with</span><output id="bluffs-n"></output><input type="range" id="bluffs" min="0" max="100" step="5" value="20"></label>
+        </div>
+        <p class="info" id="bluff-says" aria-live="polite"></p>
+      </div>
+      <div class="chart" id="bluff-chart"></div>
+      <p>Never bluffing and always bluffing are equally useless. Either way they know what you have.</p>
+    </section>
+
+    <section class="block">
+      <h2>Three things to take to the table</h2>
+      <ol class="steps three">
+        <li><h3>Short stacks go all-in</h3><p>With 10 big blinds, the small blind should go all-in with 58% of hands. Any ace, any king and any pair is enough.</p></li>
+        <li><h3>Calling needs a better hand</h3><p>The big blind should call with only 37%. When you go all-in they might fold. When you call, you have to win.</p></li>
+        <li><h3>Aces want one opponent</h3><p>Aces win 85% of the time against one random hand, but only 31% against nine of them.</p></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2>How rare is each hand?</h2>
+      <p>This is the best five cards out of seven. The program looked at all 133,784,560 combinations.</p>
+      <ul class="costs" id="made"></ul>
+    </section>
+
+    <section class="block code">
+      <div>
+        <h2>1.39 trillion deals in about a second</h2>
+        <p>That's how many ways there are to deal two hands and a board. Swapping suits doesn't change who wins, so the C++ engine only needs 134,459 of the 2.6 million boards.</p>
+        <p>On each board it sorts all 1,081 possible hands from worst to best. Walking up that list once shows what every hand beats, so there's no need to compare them two at a time. A test does it the slow way for one matchup and gets exactly the same count.</p>
+        <p>Then Python finds the perfect strategy by letting two players learn from their regrets. I measured how far it is from unbeatable, and it's less than a millionth of a big blind per hand.</p>
+      </div>
+      <figure>
+        <pre tabindex="0"><code>// hands are sorted from worst to best
+for (std::size_t k = i; k &lt; end; ++k) {
+    const int a = list_[k] &gt;&gt; 8 &amp; 255;
+    const int b = list_[k] &amp; 255;
+    // everyone passed so far, minus
+    // hands that need one of my cards
+    gather(won_[kind_of(a, b)], passed_,
+           passed_with_[a], passed_with_[b]);
+}</code></pre>
+        <figcaption>Counting wins against every hand at once, from the C++ engine.</figcaption>
+      </figure>
+    </section>
+    <ul class="tags" aria-label="Made with"><li>C++</li><li>Python</li><li>NumPy</li><li>JavaScript</li><li>Game theory</li><li>Bit manipulation</li></ul>
+    <a class="next" href="gamblers-ruin.html"><span>Another coded project</span><b>Gambler's Ruin Lab</b><span>Can a betting system beat the odds?</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script src="cards.js"></script>
+  <script src="poker.js"></script>
+</body>
+</html>
