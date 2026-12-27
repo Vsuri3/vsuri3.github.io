@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gambler&#39;s Ruin Lab | Vansh Suri</title>
+  <meta name="description" content="Bet against three famous betting systems with the same coin flips, then watch 50,000 gamblers try to double their money.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="coded-projects.html">Coded projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1>Gambler's Ruin Lab</h1>
+      <p>You have $1,000 and want to double it. Does it matter how you bet? I tested the famous systems on millions of coin flips, and you can play against them here.</p>
+    </div>
+
+    <section class="panel game" aria-label="Race the systems">
+      <div class="stage">
+        <div class="board" id="race"></div>
+        <div class="call"><div class="coin" id="coin" aria-hidden="true"><i>W</i><i>L</i></div><p class="say" id="say" aria-live="polite"></p></div>
+        <div class="moves" id="moves"></div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>Choose a game</legend>
+          <div class="picker one" id="games"></div>
+          <p class="says" id="rule" aria-live="polite"></p>
+        </fieldset>
+        <div>
+          <label class="slide"><span>Your bet</span><output id="share-n"></output><input type="range" id="share" min="1" max="100" value="10"></label>
+          <p class="hint" id="share-says"></p>
+        </div>
+        <ul class="players" id="players"></ul>
+      </div>
+      <p class="info" id="record"></p>
+    </section>
+
+    <section class="block">
+      <h2>Now send in 50,000 gamblers</h2>
+      <p id="which"></p>
+      <div class="picker ways" id="ways" role="group" aria-label="Choose a strategy to watch"></div>
+      <div class="arena">
+        <div class="field"><canvas id="swarm" role="img" aria-label="160 of the gamblers drawn as lines, moving between broke at the bottom and doubled up at the top"></canvas><p id="swarm-says"></p></div>
+        <div class="split" id="split"><div id="split-up"><b id="up-n"></b><span>doubled up</span></div><div id="split-broke"><b id="broke-n"></b><span>went broke</span></div></div>
+      </div>
+      <p class="legend"><span id="count"></span><span id="swarm-bets"></span></p>
+      <button type="button" class="button" id="run">Run it again</button>
+      <div class="scroll"><table>
+        <thead><tr><th>Strategy</th><th class="num">Doubled up</th><th class="num">Exact</th><th class="num">Average bets</th><th class="num">Typical worst drop</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table></div>
+    </section>
+
+    <section class="block">
+      <h2>What the strategies do</h2>
+      <ol class="steps four">
+        <li><h3>Flat bets</h3><p>$50 every time, whatever happens.</p></li>
+        <li><h3>Martingale</h3><p>Start at $50 and double after every loss, so one win gets it all back. That works until it doesn't.</p></li>
+        <li><h3>Kelly</h3><p>Bet a share of your money that matches your edge. For even money that's your chance of winning minus your chance of losing. Half Kelly bets half of that.</p></li>
+        <li><h3>Bold play</h3><p>Bet everything, or just enough to reach the target. From $1,000 that's a single flip.</p></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2>How rough is the ride?</h2>
+      <p>A drawdown is how far you've fallen from your best moment. This is the worst one for each gambler in the run above, including the ones who doubled up in the end. The dashed line is the typical gambler.</p>
+      <div class="chart" id="falls"></div>
+    </section>
+
+    <section class="block">
+      <h2>Change the odds</h2>
+      <p>These are exact answers, not simulations. Slide the odds and see where the lines meet.</p>
+      <div class="many odds">
+        <label class="slide"><span>Chance of winning each bet</span><output id="odds-n"></output><input type="range" id="odds" min="0" max="24" value="12"></label>
+        <ul class="odds-list" id="odds-list"></ul>
+        <p class="info" id="odds-says" aria-live="polite"></p>
+      </div>
+      <div class="chart" id="odds-chart"></div>
+    </section>
+
+    <section class="block">
+      <h2>Watch the Martingale break</h2>
+      <p>Doubling after every loss feels safe because a win always comes eventually. The problem is what it costs to wait. Each chip is $50.</p>
+      <div class="many duo">
+        <label class="slide"><span>Losses in a row</span><output id="losses-n"></output><input type="range" id="losses" min="0" max="5" value="3"></label>
+        <div class="stacks" id="stacks" aria-hidden="true"></div>
+        <p class="info" id="losses-says" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>How much should you bet?</h2>
+      <p>With the 52% coin you have a real edge, so betting more should make more. It does, until 4%. After that you make less, and past 8% you lose money with the odds on your side.</p>
+      <div class="many duo">
+        <label class="slide"><span>Bet size</span><output id="kelly-n"></output><input type="range" id="kelly" min="1" max="24" value="8"></label>
+        <p class="info" id="kelly-says" aria-live="polite"></p>
+      </div>
+      <div class="chart" id="kelly-chart"></div>
+      <p>It happens because losses hurt more than wins help. Lose 50% and you need to win 100% to get back to where you were.</p>
+    </section>
+
+    <section class="block code">
+      <div>
+        <h2>Almost a billion bets a second</h2>
+        <p>The real engine is written in C++. It uses every core on my laptop and gets through about 980 million bets a second, around 1,500 times faster than the same thing in plain Python.</p>
+        <p>Gambler number 7 gets the same coin flips in every strategy, so the only difference is how they bet.</p>
+        <p>Then Python works out every answer exactly, without any random numbers, and draws the charts. The tests fail if the two languages disagree, and they also replay C++ games in Python to check every bet.</p>
+      </div>
+      <figure>
+        <pre tabindex="0"><code>while (life.rounds &lt; max_rounds) {
+    const Money stake = bettor.bet(money);
+    if (stake &lt;= 0) break;
+    const bool won = coin(rng);
+    money += won ? stake : -stake;
+    bettor.settle(stake, won);
+    ++life.rounds;
+    if (won) {
+        peak = std::max(peak, money);
+        if (money &gt;= table.target) break;
+    } else {
+        // compare fractions without dividing
+        if ((peak - money) * worst_peak
+                &gt; worst_fall * peak) {
+            worst_fall = peak - money;
+            worst_peak = peak;
+        }
+        if (money &lt;= table.ruin) break;
+    }
+}</code></pre>
+        <figcaption>One gambler's whole life, from the C++ engine (lightly trimmed).</figcaption>
+      </figure>
+    </section>
+    <ul class="tags" aria-label="Made with"><li>C++</li><li>Python</li><li>NumPy</li><li>JavaScript</li><li>Multithreading</li><li>Monte Carlo simulation</li></ul>
+    <a class="next" href="birthday-paradox.html"><span>Another coded project</span><b>Birthday Paradox Lab</b><span>How many people until two share a birthday?</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script src="gamblers-ruin.js"></script>
+</body>
+</html>
