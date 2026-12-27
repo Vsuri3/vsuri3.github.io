@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RX-7 rotary engine | Vansh Suri</title>
+  <meta name="description" content="A 13B rotary engine modelled part by part in SolidWorks as a tribute to the Mazda RX-7. Build it, run it and pull it apart in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+  <style>
+    #rotary .stage { min-height: 36rem; }
+    #rotary .pair { grid-template-columns: 1fr 1fr; }
+    #rotary .picker button:disabled { opacity: .45; cursor: default; }
+    #rotary fieldset[hidden], #rotary .strokes[hidden] { display: none; }
+    #rotary fieldset { display: grid; gap: .75rem; }
+    #rotary .strokes { position: absolute; left: 1rem; top: 1rem; margin: 0; padding: .7rem .9rem; list-style: none; background: #fff; border-radius: 4px; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.6; pointer-events: none; }
+    #rotary .strokes i { display: inline-block; width: .85rem; height: .85rem; border-radius: 50%; margin-right: .5rem; vertical-align: -1px; }
+    .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 100%), 1fr)); gap: 1rem; width: 100%; margin: .5rem 0 0; padding: 0; list-style: none; }
+    .parts li { display: grid; min-width: 0; }
+    .parts button { display: grid; grid-template-rows: 8.5rem auto; gap: .6rem; padding: .8rem; text-align: left; font: inherit; font-size: 1rem; line-height: 1.3; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+    .parts button:hover, .parts button[aria-pressed=true] { border-color: var(--ink); background: var(--tag); }
+    .parts img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+    .parts b { display: block; } .parts small { color: var(--text); font-size: .9375rem; }
+    .build { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 2rem 1.75rem; width: 100%; margin: .5rem 0 0; padding: 0; list-style: none; }
+    .build li { display: grid; gap: .5rem; align-content: start; min-width: 0; }
+    .build img { width: 100%; height: 15rem; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; padding: .75rem; }
+    .build button { justify-self: start; font: inherit; font-weight: 600; color: var(--teal); background: none; border: 0; padding: .4rem 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    .loop { width: min(100%, 34rem); border: 1px solid var(--line); border-radius: 8px; }
+    @media (max-width: 64rem) { #rotary .stage { order: -2; min-height: 0; height: clamp(17rem, 46vh, 30rem); } #rotary .info { order: -1; border-top: 0; min-height: 6.5rem; } #rotary .strokes { font-size: .875rem; padding: .4rem .6rem; line-height: 1.5; } }
+    @media (max-width: 44rem) { #rotary .strokes { left: 0; right: 0; top: 0; display: flex; justify-content: space-between; border-radius: 0; font-size: .8125rem; padding: .35rem .7rem; } #rotary .strokes i { width: .7rem; height: .7rem; margin-right: .3rem; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="coded-projects.html">Coded projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1><span class="keep">RX-7</span> rotary engine</h1>
+      <p>My tribute to the 13B, the engine that made the Mazda RX-7 a legend. I modelled each part on its own, then stacked them up from front to back until I had an engine. Next up is the car around it.</p>
+    </div>
+
+    <section class="panel" id="rotary" aria-label="Interactive rotary engine">
+      <div class="stage">
+        <img class="poster" src="images/rotary/card.jpg" width="1400" height="900" alt="A two-rotor 13B rotary engine.">
+        <ul class="strokes" data-key hidden>
+          <li><i style="background:#2f7fc4"></i>Intake</li><li><i style="background:#7a5cc0"></i>Compression</li><li><i style="background:#e2571a"></i>Power</li><li><i style="background:#7d8a8d"></i>Exhaust</li>
+        </ul>
+        <div class="zoom"><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">&minus;</button></div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>What to look at</legend><div class="picker one" role="group" aria-label="What to look at">
+          <button type="button" data-mode="build" aria-pressed="true">Build it</button>
+          <button type="button" data-mode="run" aria-pressed="false">See it run</button>
+          <button type="button" data-mode="apart" aria-pressed="false">Pull it apart</button>
+        </div></fieldset>
+        <fieldset data-for="build"><legend>Step by step</legend>
+          <div class="picker one"><button type="button" data-tour>Watch it go together</button></div>
+          <div class="picker two pair"><button type="button" data-back>Back</button><button type="button" data-on>Next</button></div>
+          <label class="slide"><span>Step</span><output data-count>12 of 12</output><input type="range" data-step min="1" max="12" step="1" value="12"></label>
+        </fieldset>
+        <fieldset data-for="run" hidden><legend>Front rotor</legend>
+          <div class="picker one"><button type="button" data-play>Run it</button></div>
+          <div class="picker two pair" role="group" aria-label="Speed"><button type="button" data-pace="70" aria-pressed="true">Slow</button><button type="button" data-pace="320" aria-pressed="false">Fast</button></div>
+          <label class="slide"><span>Turn the shaft</span><output data-deg>0°</output><input type="range" data-turn min="0" max="1080" step="1" value="0"></label>
+          <p>Chamber being described: <b data-cc></b></p>
+        </fieldset>
+        <fieldset data-for="apart" hidden><legend>Spread</legend>
+          <label class="slide"><span>How far apart</span><output></output><input type="range" data-pull min="0" max="100" step="1" value="100"></label>
+        </fieldset>
+      </div>
+      <p class="info" data-info aria-live="polite"><strong>Loading the engine</strong><span>118 pieces, one moment.</span></p>
+    </section>
+
+    <section class="block">
+      <h2>How a rotary works</h2>
+      <dl class="facts">
+        <div><dt>A triangle in a pinched oval</dt><dd>The rotor has three tips, and the housing is shaped so all three touch the wall at every moment. That makes three separate chambers that grow and shrink as it turns.</dd></div>
+        <div><dt>No pistons, no valves</dt><dd>The rotor covers and uncovers the ports itself. Intake, compression, power and exhaust all happen at the same time, in different places around the housing.</dd></div>
+        <div><dt>One turn for every three</dt><dd>A 51-tooth gear in the rotor rolls around a 34-tooth gear that never moves. So the rotor turns once while the shaft turns three times.</dd></div>
+        <div><dt>Why it loves to rev</dt><dd>Nothing stops and reverses the way a piston does. The rotors go round, sitting on opposite sides of the shaft so they balance each other.</dd></div>
+      </dl>
+    </section>
+
+    <section class="block">
+      <h2>Every part on its own</h2>
+      <p>28 different parts, 118 pieces in the finished engine. Pick one to turn it around in 3D.</p>
+      <ul class="parts">
+        <li><button type="button" data-part="Front_Side_Housing" aria-pressed="false"><img src="images/rotary/01_Front_Side_Housing.jpg" width="265" height="360" loading="lazy" alt=""><span><b>Front side housing</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Rotor_Housing" aria-pressed="false"><img src="images/rotary/02_Rotor_Housing.jpg" width="263" height="360" loading="lazy" alt=""><span><b>Rotor housing</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Intermediate_Housing" aria-pressed="false"><img src="images/rotary/03_Intermediate_Housing.jpg" width="253" height="360" loading="lazy" alt=""><span><b>Intermediate housing</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Rear_Side_Housing" aria-pressed="false"><img src="images/rotary/04_Rear_Side_Housing.jpg" width="248" height="360" loading="lazy" alt=""><span><b>Rear side housing</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Eccentric_Shaft" aria-pressed="false"><img src="images/rotary/05_Eccentric_Shaft.jpg" width="360" height="265" loading="lazy" alt=""><span><b>Eccentric shaft</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Rotor" aria-pressed="false"><img src="images/rotary/06_Rotor.jpg" width="318" height="360" loading="lazy" alt=""><span><b>Rotor</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Rotor_Internal_Gear" aria-pressed="false"><img src="images/rotary/07_Rotor_Internal_Gear.jpg" width="275" height="360" loading="lazy" alt=""><span><b>Rotor gear</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Rotor_Bearing" aria-pressed="false"><img src="images/rotary/08_Rotor_Bearing.jpg" width="330" height="360" loading="lazy" alt=""><span><b>Rotor bearing</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Stationary_Gear" aria-pressed="false"><img src="images/rotary/09_Stationary_Gear.jpg" width="328" height="360" loading="lazy" alt=""><span><b>Stationary gear</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Main_Bearing" aria-pressed="false"><img src="images/rotary/10_Main_Bearing.jpg" width="360" height="351" loading="lazy" alt=""><span><b>Main bearing</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Apex_Seal" aria-pressed="false"><img src="images/rotary/11_Apex_Seal.jpg" width="360" height="257" loading="lazy" alt=""><span><b>Apex seal</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Apex_Seal_Corner_Piece" aria-pressed="false"><img src="images/rotary/12_Apex_Seal_Corner_Piece.jpg" width="250" height="360" loading="lazy" alt=""><span><b>Apex seal corner piece</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Apex_Seal_Spring" aria-pressed="false"><img src="images/rotary/13_Apex_Seal_Spring.jpg" width="360" height="222" loading="lazy" alt=""><span><b>Apex seal spring</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Corner_Seal" aria-pressed="false"><img src="images/rotary/14_Corner_Seal.jpg" width="327" height="360" loading="lazy" alt=""><span><b>Corner seal</b><small>12 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Side_Seal" aria-pressed="false"><img src="images/rotary/15_Side_Seal.jpg" width="208" height="360" loading="lazy" alt=""><span><b>Side seal</b><small>12 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Oil_Seal_Inner" aria-pressed="false"><img src="images/rotary/16_Oil_Seal_Inner.jpg" width="260" height="360" loading="lazy" alt=""><span><b>Inner oil seal</b><small>4 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Oil_Seal_Outer" aria-pressed="false"><img src="images/rotary/17_Oil_Seal_Outer.jpg" width="260" height="360" loading="lazy" alt=""><span><b>Outer oil seal</b><small>4 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Coolant_Seal_Inner" aria-pressed="false"><img src="images/rotary/18_Coolant_Seal_Inner.jpg" width="235" height="360" loading="lazy" alt=""><span><b>Inner coolant seal</b><small>4 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Coolant_Seal_Outer" aria-pressed="false"><img src="images/rotary/19_Coolant_Seal_Outer.jpg" width="245" height="360" loading="lazy" alt=""><span><b>Outer coolant seal</b><small>4 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Dowel_Pin" aria-pressed="false"><img src="images/rotary/20_Dowel_Pin.jpg" width="360" height="230" loading="lazy" alt=""><span><b>Dowel pin</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Tension_Bolt" aria-pressed="false"><img src="images/rotary/21_Tension_Bolt.jpg" width="360" height="229" loading="lazy" alt=""><span><b>Tension bolt</b><small>17 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Stationary_Gear_Bolt" aria-pressed="false"><img src="images/rotary/22_Stationary_Gear_Bolt.jpg" width="360" height="285" loading="lazy" alt=""><span><b>Stationary gear bolt</b><small>16 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Spark_Plug" aria-pressed="false"><img src="images/rotary/23_Spark_Plug.jpg" width="360" height="297" loading="lazy" alt=""><span><b>Spark plug</b><small>4 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Front_Counterweight" aria-pressed="false"><img src="images/rotary/24_Front_Counterweight.jpg" width="344" height="360" loading="lazy" alt=""><span><b>Front counterweight</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Front_Pulley" aria-pressed="false"><img src="images/rotary/25_Front_Pulley.jpg" width="266" height="360" loading="lazy" alt=""><span><b>Front pulley</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Flywheel" aria-pressed="false"><img src="images/rotary/26_Flywheel.jpg" width="260" height="360" loading="lazy" alt=""><span><b>Flywheel</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Front_Nut" aria-pressed="false"><img src="images/rotary/27_Front_Nut.jpg" width="298" height="360" loading="lazy" alt=""><span><b>Front nut</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Flywheel_Nut" aria-pressed="false"><img src="images/rotary/28_Flywheel_Nut.jpg" width="295" height="360" loading="lazy" alt=""><span><b>Flywheel nut</b><small>One in the engine</small></span></button></li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>How it went together</h2>
+      <p>These are straight from SolidWorks, in the order I assembled it: front plate first, back plate last, then the bolts that hold it all together.</p>
+      <ol class="build">
+        <li><img src="images/rotary/rotor_5.jpg" width="564" height="740" loading="lazy" alt="The rotors"><h3>1. The rotors</h3><p>Bearing, gear and 25 seals and springs go into each one before anything else happens.</p><button type="button" data-goto="1">Show this step in 3D</button></li>
+        <li><img src="images/rotary/step_02.jpg" width="561" height="760" loading="lazy" alt="Front side housing"><h3>2. Front side housing</h3><p>The base of the stack, with the fixed gear, main bearing, dowels and coolant seals.</p><button type="button" data-goto="2">Show this step in 3D</button></li>
+        <li><img src="images/rotary/step_03.jpg" width="601" height="760" loading="lazy" alt="First rotor housing"><h3>3. First rotor housing</h3><p>Slides down over the dowels.</p><button type="button" data-goto="3">Show this step in 3D</button></li>
+        <li><img src="images/rotary/step_04.jpg" width="604" height="760" loading="lazy" alt="First rotor"><h3>4. First rotor</h3><p>Drops in so its gear meshes with the fixed one.</p><button type="button" data-goto="4">Show this step in 3D</button></li>
+        <li><img src="images/rotary/step_05.jpg" width="624" height="748" loading="lazy" alt="Eccentric shaft"><h3>5. Eccentric shaft</h3><p>Goes through the rotor and into the front bearing.</p><button type="button" data-goto="5">Show this step in 3D</button></li>
+        <li><img src="images/rotary/step_06.jpg" width="624" height="748" loading="lazy" alt="Intermediate housing"><h3>6. Intermediate housing</h3><p>Has to slide over the second lobe to get here.</p><button type="button" data-goto="6">Show this step in 3D</button></li>
+        <li><img src="images/rotary/step_07.jpg" width="668" height="748" loading="lazy" alt="Second rotor housing"><h3>7. Second rotor housing</h3><p>Same part as the first.</p><button type="button" data-goto="7">Show this step in 3D</button></li>
+        <li><img src="images/rotary/step_08.jpg" width="644" height="744" loading="lazy" alt="Second rotor"><h3>8. Second rotor</h3><p>Turned around, on the opposite lobe.</p><button type="button" data-goto="8">Show this step in 3D</button></li>
+        <li><img src="images/rotary/step_09.jpg" width="680" height="744" loading="lazy" alt="Rear side housing"><h3>9. Rear side housing</h3><p>Closes the engine, with its own gear and bearing.</p><button type="button" data-goto="9">Show this step in 3D</button></li>
+        <li><img src="images/rotary/step_10.jpg" width="680" height="744" loading="lazy" alt="Tension bolts"><h3>10. Tension bolts</h3><p>All 17, from the back right through to the front.</p><button type="button" data-goto="10">Show this step in 3D</button></li>
+        <li><img src="images/rotary/step_11.jpg" width="752" height="756" loading="lazy" alt="Flywheel and pulley"><h3>11. Flywheel and pulley</h3><p>Plus the counterweights that stop it shaking.</p><button type="button" data-goto="11">Show this step in 3D</button></li>
+        <li><img src="images/rotary/step_12.jpg" width="752" height="752" loading="lazy" alt="Spark plugs"><h3>12. Spark plugs</h3><p>Two per rotor, and it is finished.</p><button type="button" data-goto="12">Show this step in 3D</button></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2>The numbers behind it</h2>
+      <p>I started from Mazda's published sizes and worked out the rest. The housing curve, the rotor faces and the gear teeth all come from equations.</p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">What</th><th scope="col" class="num">This model</th><th scope="col">Where it comes from</th></tr></thead>
+        <tbody>
+          <tr><td>Shaft offset (eccentricity)</td><td class="num">15 mm</td><td>Published 13B size</td></tr>
+          <tr><td>Rotor centre to tip</td><td class="num">105 mm</td><td>Published 13B size</td></tr>
+          <tr><td>Rotor housing width</td><td class="num">80 mm</td><td>Published 13B size</td></tr>
+          <tr><td>Size of one chamber</td><td class="num">654.5 cc</td><td>Measured from the model. Mazda says 654 cc</td></tr>
+          <tr><td>Compression ratio</td><td class="num">9.0 : 1</td><td>13B-REW figure. I sized the rotor recess to hit it</td></tr>
+          <tr><td>Counterweights</td><td class="num">23.5 mm thick</td><td>Calculated from the rotor and shaft weights</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="block">
+      <h2>How it was checked</h2>
+      <ol class="steps three">
+        <li><h3>Nothing collides</h3><p>SolidWorks found no clashes at 36 shaft angles around a full turn. Mistiming the rotors by 3 degrees on purpose set off 26, so a clean result means something.</p></li>
+        <li><h3>The timing is right</h3><p>Turn the shaft in the finished assembly and both rotors follow at exactly one third of the speed.</p></li>
+        <li><h3>It balances</h3><p>The counterweights cancel 99.8% of the end-to-end rocking, using the weights SolidWorks measured.</p></li>
+      </ol>
+      <a class="button" href="https://github.com/Vsuri3/rx7-rotary-engine">Get the SolidWorks files</a>
+    </section>
+
+    <section class="block">
+      <h2>What it can't do yet</h2>
+      <ul class="plain">
+        <li>It isn't an exact copy. Mazda doesn't publish the full drawings, so sizes like plate thickness, port shapes, bolt positions, tooth counts and seal details are my own.</li>
+        <li>It's the core of the engine only: no turbos, manifolds, oil pump, front cover or sump.</li>
+        <li>It hasn't been stress-tested, and threads aren't modelled. My rotor is also heavier than a real one, because Mazda hollows theirs out more.</li>
+      </ul>
+    </section>
+    <ul class="tags" aria-label="Made with"><li>SolidWorks</li><li>SolidWorks API</li><li>C#</li><li>three.js</li></ul>
+    <a class="next" href="slider-crank.html"><span>Next project</span><b>Slider-crank engine</b><span>The other way to make an engine: up and down becomes round and round.</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script src="models/rotary.js"></script>
+  <script type="module" src="rotary.js"></script>
+</body>
+</html>
