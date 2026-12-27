@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="top">
@@ -115,6 +115,7 @@
         <p>That's how many ways there are to deal two hands and a board. Swapping suits doesn't change who wins, so the C++ engine only needs 134,459 of the 2.6 million boards.</p>
         <p>On each board it sorts all 1,081 possible hands from worst to best. Walking up that list once shows what every hand beats, so there's no need to compare them two at a time. A test does it the slow way for one matchup and gets exactly the same count.</p>
         <p>Then Python finds the perfect strategy by letting two players learn from their regrets. I measured how far it is from unbeatable, and it's less than a millionth of a big blind per hand.</p>
+        <a class="button" href="https://github.com/Vsuri3/poker-lab">View the code</a>
       </div>
       <figure>
         <pre tabindex="0"><code>// hands are sorted from worst to best

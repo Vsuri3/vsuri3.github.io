@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="top">
@@ -109,6 +109,7 @@
         <h2>Solving it from scratch</h2>
         <p>The value of hitting depends on what you'd do with the next card, which depends on the card after that. The C++ solver follows every path to the end and remembers each hand it has already worked out. It fills in the whole chart in about 0.6 seconds.</p>
         <p>I checked it two ways. A second solver in Python, for a shoe that never runs out, agrees when the C++ shoe gets big enough. And 200 million simulated rounds came out within 0.01% of the predicted result.</p>
+        <a class="button" href="https://github.com/Vsuri3/blackjack-lab">View the code</a>
       </div>
       <figure>
         <pre tabindex="0"><code>Node n{stand_value(t), 0};

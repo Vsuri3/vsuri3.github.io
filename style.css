@@ -125,6 +125,7 @@ th { color: var(--ink); font-weight: 600; }
 .plain { margin: 0; padding-left: 1.2rem; max-width: 66ch; display: grid; gap: .6rem; }
 .code { grid-template-columns: 1fr 1.35fr; gap: 2rem 3.5rem; align-items: start; }
 .code > div { display: grid; gap: 1.1rem; }
+.code .button { justify-self: start; }
 .code figure { margin: 0; min-width: 0; width: 100%; }
 pre { margin: 0; padding: 1.5rem; background: var(--ink); color: #e9f1f1; border-radius: 6px; overflow-x: auto; font: .875rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
 figcaption { margin-top: .75rem; font-size: 1rem; }
