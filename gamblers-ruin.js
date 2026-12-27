@@ -271,7 +271,8 @@ function simulate(fresh) {
       const due = done === 1 ? TOTAL : Math.floor(TOTAL ** done);
       while (results[key].n < due && performance.now() < stop) for (let i = 0; i < 20 && results[key].n < due; i++) tally(key, live(key, game.win));
     }
-    if (done === 1 && (!plays(key) || results[key].n >= TOTAL))
+    // Whatever time is left in this frame goes to the strategies that aren't on screen.
+    if (!plays(key) || done < 1 || results[key].n >= TOTAL)
       while (others.length && performance.now() < stop) {
         for (let i = 0; i < 20 && others.length; i++) {
           tally(others[0], live(others[0], game.win));
