@@ -30,6 +30,7 @@
     .build button { justify-self: start; font: inherit; font-weight: 600; color: var(--teal); background: none; border: 0; padding: .4rem 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
     .loop { width: min(100%, 34rem); border: 1px solid var(--line); border-radius: 8px; }
     @media (max-width: 64rem) { #rotary .stage { order: -2; min-height: 0; height: clamp(17rem, 46vh, 30rem); } #rotary .info { order: -1; border-top: 0; min-height: 6.5rem; } #rotary .strokes { font-size: .875rem; padding: .4rem .6rem; line-height: 1.5; } }
+    @media (max-height: 34rem) { #rotary .stage { position: relative; } }
     @media (max-width: 44rem) { #rotary .strokes { left: 0; right: 0; top: 0; display: flex; justify-content: space-between; border-radius: 0; font-size: .8125rem; padding: .35rem .7rem; } #rotary .strokes i { width: .7rem; height: .7rem; margin-right: .3rem; } }
   </style>
 </head>
