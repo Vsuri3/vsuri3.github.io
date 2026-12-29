@@ -151,7 +151,7 @@ function gas(t, six) {
   }
   const now = FIRE[Math.floor(turn720(t) / 120)], s1 = strokeOf(1, t);
   if (six) say('Cylinder ' + now + ' is pushing', 'Follow the orange. It jumps 1, 5, 3, 6, 2, 4, so there is always at least one cylinder pushing the crankshaft round.');
-  else say(strokes[s1][0], { intake: 'The blue intake valves open and the piston pulls air and fuel in as it goes down.', squeeze: 'Every valve is shut. The piston squeezes the mixture into about an eighth of the space.', power: 'The spark lights it. The burning gas shoves the piston down, and the rod turns the crankshaft.', exhaust: 'The red exhaust valves open and the piston pushes the burnt gas out toward the turbos.' }[s1]);
+  else say(strokes[s1][0], { intake: 'The blue intake valves open and the piston pulls air and fuel in as it goes down.', squeeze: lift('in', 1, t) > .1 ? 'The piston is on its way back up while the intake valves finish closing.' : 'Every valve is shut. The piston squeezes the mixture into about an eighth of the space.', power: lift('ex', 1, t) > .1 ? 'Most of the push is over, so the exhaust valves start opening early to let the pressure out.' : 'The spark lights it. The burning gas shoves the piston down, and the rod turns the crankshaft.', exhaust: 'The red exhaust valves open and the piston pushes the burnt gas out toward the turbos.' }[s1]);
   $('[data-turn]').value = Math.round(turn720(t)); $('[data-deg]').textContent = Math.round(turn720(t)) + '°';
 }
 
@@ -165,7 +165,7 @@ function frame(keep) {
   const d = (keep && moved ? cam.position.clone().sub(orbit.target) : pick.clone()).normalize(), x = V(0, 1, 0).cross(d).normalize(), y = d.clone().cross(x), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
   for (const p of pts) [x, y, d].forEach((v, i) => { const t = p.dot(v); lo[i] = Math.min(lo[i], t); hi[i] = Math.max(hi[i], t); });
   const at = V(); [x, y, d].forEach((v, i) => at.addScaledVector(v, (lo[i] + hi[i]) / 2)); const h = Math.tan(cam.fov / 2 * RAD); let far = 0;
-  for (const p of pts) { const q = p.clone().sub(at); far = Math.max(far, q.dot(d) + Math.max(Math.abs(q.dot(y)) / h, Math.abs(q.dot(x)) / h / cam.aspect) * 1.08); }
+  for (const p of pts) { const q = p.clone().sub(at); far = Math.max(far, q.dot(d) + Math.max(Math.abs(q.dot(y)) / h, Math.abs(q.dot(x)) / h / cam.aspect) * (mode === 'run' && !solo ? 1.2 : 1.08)); }
   goal = { at, pos: at.clone().addScaledVector(d, far) }; if (!keep) moved = false; ask();
 }
 orbit.addEventListener('start', () => { goal = null; moved = true; tour = 0; }); orbit.addEventListener('change', () => ask());
