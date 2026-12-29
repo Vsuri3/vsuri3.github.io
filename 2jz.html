@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2JZ-GTE engine | Vansh Suri</title>
+  <meta name="description" content="A 2JZ-GTE straight six modelled part by part in SolidWorks as a tribute to the Toyota Supra. Build it, run it and pull it apart in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2c230'/%3E%3Cpath d='M7 8h5l4 11 4-11h5l-7 17h-4z' fill='%230d2b32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+  <style>
+    #jz .stage { min-height: 36rem; }
+    #jz .pair { grid-template-columns: 1fr 1fr; }
+    #jz .picker button:disabled { opacity: .45; cursor: default; }
+    #jz fieldset[hidden], #jz .strokes[hidden] { display: none; }
+    #jz fieldset { display: grid; gap: .75rem; }
+    #jz .strokes { position: absolute; left: 1rem; top: 1rem; margin: 0; padding: .7rem .9rem; list-style: none; background: #fff; border-radius: 4px; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.6; pointer-events: none; }
+    #jz .strokes i { display: inline-block; width: .85rem; height: .85rem; border-radius: 50%; margin-right: .5rem; vertical-align: -1px; }
+    .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 100%), 1fr)); gap: 1rem; width: 100%; margin: .5rem 0 0; padding: 0; list-style: none; }
+    .parts li { display: grid; min-width: 0; }
+    .parts button { display: grid; grid-template-rows: 8.5rem auto; gap: .6rem; padding: .8rem; text-align: left; font: inherit; font-size: 1rem; line-height: 1.3; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+    .parts button:hover, .parts button[aria-pressed=true] { border-color: var(--ink); background: var(--tag); }
+    .parts img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+    .parts b { display: block; } .parts small { color: var(--text); font-size: .9375rem; }
+    .build { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 2rem 1.75rem; width: 100%; margin: .5rem 0 0; padding: 0; list-style: none; }
+    .build li { display: grid; gap: .5rem; align-content: start; min-width: 0; }
+    .build img { width: 100%; height: 15rem; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; padding: .75rem; }
+    .build button { justify-self: start; font: inherit; font-weight: 600; color: var(--teal); background: none; border: 0; padding: .4rem 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    .fires { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; } .fires span { display: grid; place-items: center; height: 2.5rem; border-radius: 4px; background: #7d8a8d; color: #fff; font-weight: 700; } .fires + p { margin-top: -.35rem; font-size: 1rem; line-height: 1.3; } .fires span[data-now=power] { box-shadow: 0 0 0 3px var(--ink); }
+    @media (max-width: 64rem) { #jz .stage { order: -2; min-height: 0; height: clamp(17rem, 46vh, 30rem); } #jz .info { order: -1; border-top: 0; min-height: 6.5rem; } #jz .strokes { font-size: .875rem; padding: .4rem .6rem; line-height: 1.5; } }
+    @media (max-height: 34rem) { #jz .stage { position: relative; } }
+    @media (max-width: 44rem) { #jz .strokes { left: 0; right: 0; top: 0; display: flex; justify-content: space-between; border-radius: 0; font-size: .8125rem; padding: .35rem .7rem; } #jz .strokes i { width: .7rem; height: .7rem; margin-right: .3rem; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Vansh Suri</a>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="coded-projects.html">Coded projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="icons">
+        <a href="https://www.linkedin.com/in/vansh-suri-b7a2582a9" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9h3v-9zM6.7 5.2a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM10 9.600v9h3v-4.700c0-1.300.6-2.100 1.700-2.100s1.500.8 1.500 2.100v4.700h3v-5.300c0-2.600-1.400-3.900-3.300-3.900-1.400 0-2.400.7-2.900 1.500V9.600z"/></svg></a>
+        <a href="mailto:surivansh2008@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v.8l-10 6.700L2 5.800V5a1 1 0 0 1 1-1zM2 8.200l10 6.700 10-6.700V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap project">
+    <div class="title">
+      <h1><span class="keep">2JZ-GTE</span> engine</h1>
+      <p>My tribute to the twin-turbo straight six that made the Toyota Supra famous. I modelled 60 different parts one at a time, then put them together from the crankshaft up until it could run.</p>
+    </div>
+
+    <section class="panel" id="jz" aria-label="Interactive 2JZ engine">
+      <div class="stage">
+        <img class="poster" src="images/2jz/card.jpg" width="1400" height="900" alt="A twin-turbo 2JZ-GTE straight-six engine.">
+        <ul class="strokes" data-key hidden>
+          <li><i style="background:#2f7fc4"></i>Intake</li><li><i style="background:#7a5cc0"></i>Compression</li><li><i style="background:#e2571a"></i>Power</li><li><i style="background:#7d8a8d"></i>Exhaust</li>
+        </ul>
+        <div class="zoom"><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">&minus;</button></div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>What to look at</legend><div class="picker one" role="group" aria-label="What to look at">
+          <button type="button" data-mode="build" aria-pressed="true">Build it</button>
+          <button type="button" data-mode="run" aria-pressed="false">See it run</button>
+          <button type="button" data-mode="apart" aria-pressed="false">Pull it apart</button>
+        </div></fieldset>
+        <fieldset data-for="build"><legend>Step by step</legend>
+          <div class="picker one"><button type="button" data-tour>Watch it go together</button></div>
+          <div class="picker two pair"><button type="button" data-back>Back</button><button type="button" data-on>Next</button></div>
+          <label class="slide"><span>Step</span><output data-count>14 of 14</output><input type="range" data-step min="1" max="14" step="1" value="14"></label>
+        </fieldset>
+        <fieldset data-for="run" hidden><legend>Cut open</legend>
+          <div class="picker two pair" role="group" aria-label="Which view"><button type="button" data-view="six" aria-pressed="true">All six</button><button type="button" data-view="one" aria-pressed="false">Just one</button></div>
+          <div class="fires" role="list" aria-label="Cylinders in firing order"><span role="listitem" data-cyl="1">1</span><span role="listitem" data-cyl="5">5</span><span role="listitem" data-cyl="3">3</span><span role="listitem" data-cyl="6">6</span><span role="listitem" data-cyl="2">2</span><span role="listitem" data-cyl="4">4</span></div>
+          <p>Cylinders in the order they fire</p>
+          <div class="picker one"><button type="button" data-play>Run it</button></div>
+          <div class="picker two pair" role="group" aria-label="Speed"><button type="button" data-pace="60" aria-pressed="true">Slow</button><button type="button" data-pace="300" aria-pressed="false">Fast</button></div>
+          <label class="slide"><span>Turn the crankshaft</span><output data-deg>0°</output><input type="range" data-turn min="0" max="720" step="1" value="0"></label>
+        </fieldset>
+        <fieldset data-for="apart" hidden><legend>Spread</legend>
+          <label class="slide"><span>How far apart</span><output></output><input type="range" data-pull min="0" max="100" step="1" value="100"></label>
+        </fieldset>
+      </div>
+      <p class="info" data-info aria-live="off"><strong>Loading the engine</strong><span>441 pieces, one moment.</span></p>
+    </section>
+
+    <section class="block">
+      <h2>How it works</h2>
+      <dl class="facts">
+        <div><dt>Suck, squeeze, bang, blow</dt><dd>Each cylinder pulls in air and fuel, squeezes it, burns it, then pushes out what is left. That is four trips of the piston, or two turns of the crankshaft.</dd></div>
+        <div><dt>Six cylinders taking turns</dt><dd>They fire in the order 1, 5, 3, 6, 2, 4. Something is always pushing, and the pistons cancel out each other's shaking. That is why a straight six feels so smooth.</dd></div>
+        <div><dt>The cams keep time</dt><dd>A toothed belt turns two camshafts at exactly half the crankshaft's speed. Their egg-shaped lobes push 24 valves open at the right moment.</dd></div>
+        <div><dt>The T is for turbo</dt><dd>Exhaust gas on its way out spins two small fans. Each one drives another fan that pushes extra air into the engine. More air means more fuel, and more power.</dd></div>
+      </dl>
+    </section>
+
+    <section class="block">
+      <h2>Every part on its own</h2>
+      <p>60 different parts, 441 pieces in the finished engine. Pick one to turn it around in 3D.</p>
+      <ul class="parts">
+        <li><button type="button" data-part="Cylinder_Block" aria-pressed="false"><img src="images/2jz/01_Cylinder_Block.jpg" width="360" height="333" loading="lazy" alt=""><span><b>Cylinder block</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Main_Bearing_Shell" aria-pressed="false"><img src="images/2jz/02_Main_Bearing_Shell.jpg" width="360" height="312" loading="lazy" alt=""><span><b>Main bearing shell</b><small>14 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Thrust_Washer" aria-pressed="false"><img src="images/2jz/03_Thrust_Washer.jpg" width="360" height="336" loading="lazy" alt=""><span><b>Thrust washer</b><small>4 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Crankshaft" aria-pressed="false"><img src="images/2jz/04_Crankshaft.jpg" width="360" height="266" loading="lazy" alt=""><span><b>Crankshaft</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Main_Bearing_Cap" aria-pressed="false"><img src="images/2jz/05_Main_Bearing_Cap.jpg" width="360" height="338" loading="lazy" alt=""><span><b>Main bearing cap</b><small>7 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Main_Cap_Bolt" aria-pressed="false"><img src="images/2jz/06_Main_Cap_Bolt.jpg" width="360" height="250" loading="lazy" alt=""><span><b>Main cap bolt</b><small>14 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Piston" aria-pressed="false"><img src="images/2jz/07_Piston.jpg" width="324" height="360" loading="lazy" alt=""><span><b>Piston</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Top_Piston_Ring" aria-pressed="false"><img src="images/2jz/08_Top_Piston_Ring.jpg" width="360" height="225" loading="lazy" alt=""><span><b>Top piston ring</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Second_Piston_Ring" aria-pressed="false"><img src="images/2jz/09_Second_Piston_Ring.jpg" width="360" height="225" loading="lazy" alt=""><span><b>Second piston ring</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Oil_Ring" aria-pressed="false"><img src="images/2jz/10_Oil_Ring.jpg" width="360" height="232" loading="lazy" alt=""><span><b>Oil ring</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Piston_Pin" aria-pressed="false"><img src="images/2jz/11_Piston_Pin.jpg" width="360" height="298" loading="lazy" alt=""><span><b>Piston pin</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Pin_Snap_Ring" aria-pressed="false"><img src="images/2jz/12_Pin_Snap_Ring.jpg" width="266" height="360" loading="lazy" alt=""><span><b>Pin snap ring</b><small>12 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Connecting_Rod" aria-pressed="false"><img src="images/2jz/13_Connecting_Rod.jpg" width="194" height="360" loading="lazy" alt=""><span><b>Connecting rod</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Rod_Bushing" aria-pressed="false"><img src="images/2jz/14_Rod_Bushing.jpg" width="353" height="360" loading="lazy" alt=""><span><b>Rod bushing</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Rod_Bearing_Shell" aria-pressed="false"><img src="images/2jz/15_Rod_Bearing_Shell.jpg" width="360" height="303" loading="lazy" alt=""><span><b>Rod bearing shell</b><small>12 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Rod_Cap" aria-pressed="false"><img src="images/2jz/16_Rod_Cap.jpg" width="360" height="318" loading="lazy" alt=""><span><b>Rod cap</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Rod_Bolt" aria-pressed="false"><img src="images/2jz/17_Rod_Bolt.jpg" width="360" height="265" loading="lazy" alt=""><span><b>Rod bolt</b><small>12 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Front_Cover" aria-pressed="false"><img src="images/2jz/18_Front_Cover.jpg" width="299" height="360" loading="lazy" alt=""><span><b>Front cover</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Rear_Seal_Plate" aria-pressed="false"><img src="images/2jz/19_Rear_Seal_Plate.jpg" width="312" height="360" loading="lazy" alt=""><span><b>Rear seal plate</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Upper_Oil_Pan" aria-pressed="false"><img src="images/2jz/20_Upper_Oil_Pan.jpg" width="360" height="242" loading="lazy" alt=""><span><b>Upper oil pan</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Lower_Oil_Pan" aria-pressed="false"><img src="images/2jz/21_Lower_Oil_Pan.jpg" width="360" height="275" loading="lazy" alt=""><span><b>Lower oil pan</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Oil_Pan_Bolt" aria-pressed="false"><img src="images/2jz/22_Oil_Pan_Bolt.jpg" width="360" height="297" loading="lazy" alt=""><span><b>Oil pan bolt</b><small>16 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Head_Gasket" aria-pressed="false"><img src="images/2jz/23_Head_Gasket.jpg" width="360" height="219" loading="lazy" alt=""><span><b>Head gasket</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Cylinder_Head" aria-pressed="false"><img src="images/2jz/24_Cylinder_Head.jpg" width="360" height="271" loading="lazy" alt=""><span><b>Cylinder head</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Head_Bolt" aria-pressed="false"><img src="images/2jz/25_Head_Bolt.jpg" width="360" height="240" loading="lazy" alt=""><span><b>Head bolt</b><small>14 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Intake_Valve_Guide" aria-pressed="false"><img src="images/2jz/26_Intake_Valve_Guide.jpg" width="360" height="283" loading="lazy" alt=""><span><b>Intake valve guide</b><small>12 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Exhaust_Valve_Guide" aria-pressed="false"><img src="images/2jz/27_Exhaust_Valve_Guide.jpg" width="360" height="281" loading="lazy" alt=""><span><b>Exhaust valve guide</b><small>12 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Intake_Valve" aria-pressed="false"><img src="images/2jz/28_Intake_Valve.jpg" width="360" height="300" loading="lazy" alt=""><span><b>Intake valve</b><small>12 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Exhaust_Valve" aria-pressed="false"><img src="images/2jz/29_Exhaust_Valve.jpg" width="360" height="290" loading="lazy" alt=""><span><b>Exhaust valve</b><small>12 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Valve_Spring" aria-pressed="false"><img src="images/2jz/30_Valve_Spring.jpg" width="360" height="344" loading="lazy" alt=""><span><b>Valve spring</b><small>24 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Spring_Retainer" aria-pressed="false"><img src="images/2jz/31_Spring_Retainer.jpg" width="265" height="360" loading="lazy" alt=""><span><b>Spring retainer</b><small>24 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Valve_Keeper" aria-pressed="false"><img src="images/2jz/32_Valve_Keeper.jpg" width="250" height="360" loading="lazy" alt=""><span><b>Valve keeper</b><small>48 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Valve_Lifter" aria-pressed="false"><img src="images/2jz/33_Valve_Lifter.jpg" width="336" height="360" loading="lazy" alt=""><span><b>Valve lifter</b><small>24 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Intake_Shim" aria-pressed="false"><img src="images/2jz/34_Intake_Shim.jpg" width="304" height="360" loading="lazy" alt=""><span><b>Intake shim</b><small>12 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Exhaust_Shim" aria-pressed="false"><img src="images/2jz/35_Exhaust_Shim.jpg" width="300" height="360" loading="lazy" alt=""><span><b>Exhaust shim</b><small>12 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Intake_Camshaft" aria-pressed="false"><img src="images/2jz/36_Intake_Camshaft.jpg" width="360" height="230" loading="lazy" alt=""><span><b>Intake camshaft</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Exhaust_Camshaft" aria-pressed="false"><img src="images/2jz/37_Exhaust_Camshaft.jpg" width="360" height="230" loading="lazy" alt=""><span><b>Exhaust camshaft</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Cam_Bearing_Cap" aria-pressed="false"><img src="images/2jz/38_Cam_Bearing_Cap.jpg" width="360" height="286" loading="lazy" alt=""><span><b>Cam bearing cap</b><small>14 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Cam_Cap_Bolt" aria-pressed="false"><img src="images/2jz/39_Cam_Cap_Bolt.jpg" width="360" height="273" loading="lazy" alt=""><span><b>Cam cap bolt</b><small>28 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Spark_Plug" aria-pressed="false"><img src="images/2jz/40_Spark_Plug.jpg" width="360" height="305" loading="lazy" alt=""><span><b>Spark plug</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Ignition_Coil" aria-pressed="false"><img src="images/2jz/41_Ignition_Coil.jpg" width="358" height="360" loading="lazy" alt=""><span><b>Ignition coil</b><small>6 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Intake_Cam_Cover" aria-pressed="false"><img src="images/2jz/42_Intake_Cam_Cover.jpg" width="360" height="237" loading="lazy" alt=""><span><b>Intake cam cover</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Exhaust_Cam_Cover" aria-pressed="false"><img src="images/2jz/43_Exhaust_Cam_Cover.jpg" width="360" height="238" loading="lazy" alt=""><span><b>Exhaust cam cover</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Oil_Filler_Cap" aria-pressed="false"><img src="images/2jz/44_Oil_Filler_Cap.jpg" width="360" height="312" loading="lazy" alt=""><span><b>Oil filler cap</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Cam_Pulley" aria-pressed="false"><img src="images/2jz/45_Cam_Pulley.jpg" width="277" height="360" loading="lazy" alt=""><span><b>Cam pulley</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Cam_Pulley_Bolt" aria-pressed="false"><img src="images/2jz/46_Cam_Pulley_Bolt.jpg" width="330" height="360" loading="lazy" alt=""><span><b>Cam pulley bolt</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Crank_Timing_Pulley" aria-pressed="false"><img src="images/2jz/47_Crank_Timing_Pulley.jpg" width="303" height="360" loading="lazy" alt=""><span><b>Crank timing pulley</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Belt_Tensioner_Pulley" aria-pressed="false"><img src="images/2jz/48_Belt_Tensioner_Pulley.jpg" width="306" height="360" loading="lazy" alt=""><span><b>Belt tensioner pulley</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Tensioner_Bolt" aria-pressed="false"><img src="images/2jz/49_Tensioner_Bolt.jpg" width="360" height="280" loading="lazy" alt=""><span><b>Tensioner bolt</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Timing_Belt" aria-pressed="false"><img src="images/2jz/50_Timing_Belt.jpg" width="177" height="360" loading="lazy" alt=""><span><b>Timing belt</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Crank_Pulley" aria-pressed="false"><img src="images/2jz/51_Crank_Pulley.jpg" width="310" height="360" loading="lazy" alt=""><span><b>Crank pulley</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Crank_Pulley_Bolt" aria-pressed="false"><img src="images/2jz/52_Crank_Pulley_Bolt.jpg" width="316" height="360" loading="lazy" alt=""><span><b>Crank pulley bolt</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Flywheel" aria-pressed="false"><img src="images/2jz/53_Flywheel.jpg" width="260" height="360" loading="lazy" alt=""><span><b>Flywheel</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Flywheel_Bolt" aria-pressed="false"><img src="images/2jz/54_Flywheel_Bolt.jpg" width="360" height="293" loading="lazy" alt=""><span><b>Flywheel bolt</b><small>8 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Intake_Manifold" aria-pressed="false"><img src="images/2jz/55_Intake_Manifold.jpg" width="360" height="255" loading="lazy" alt=""><span><b>Intake manifold</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Exhaust_Manifold" aria-pressed="false"><img src="images/2jz/56_Exhaust_Manifold.jpg" width="360" height="236" loading="lazy" alt=""><span><b>Exhaust manifold</b><small>One in the engine</small></span></button></li>
+        <li><button type="button" data-part="Turbine_Housing" aria-pressed="false"><img src="images/2jz/57_Turbine_Housing.jpg" width="277" height="360" loading="lazy" alt=""><span><b>Turbine housing</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Turbo_Centre" aria-pressed="false"><img src="images/2jz/58_Turbo_Centre.jpg" width="312" height="360" loading="lazy" alt=""><span><b>Turbo centre section</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Compressor_Housing" aria-pressed="false"><img src="images/2jz/59_Compressor_Housing.jpg" width="300" height="360" loading="lazy" alt=""><span><b>Compressor housing</b><small>2 in the engine</small></span></button></li>
+        <li><button type="button" data-part="Turbo_Shaft_And_Wheels" aria-pressed="false"><img src="images/2jz/60_Turbo_Shaft_And_Wheels.jpg" width="360" height="313" loading="lazy" alt=""><span><b>Turbo shaft and wheels</b><small>2 in the engine</small></span></button></li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>How it went together</h2>
+      <p>These are straight from SolidWorks, in the order I assembled it.</p>
+      <ol class="build">
+        <li><img src="images/2jz/step_01.jpg" width="339" height="760" loading="lazy" alt="Pistons and rods"><h3>1. Pistons and rods</h3><p>Three rings, a pin and a rod for each piston. Six identical sets.</p><button type="button" data-goto="1">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_02.jpg" width="760" height="736" loading="lazy" alt="Cylinder block"><h3>2. Cylinder block</h3><p>Everything else bolts to this.</p><button type="button" data-goto="2">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_03.jpg" width="756" height="760" loading="lazy" alt="Main bearings"><h3>3. Main bearings</h3><p>Seven half shells and the thrust washers, seen from below.</p><button type="button" data-goto="3">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_04.jpg" width="760" height="760" loading="lazy" alt="Crankshaft"><h3>4. Crankshaft</h3><p>Laid into its bearings, still upside down.</p><button type="button" data-goto="4">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_05.jpg" width="760" height="760" loading="lazy" alt="Main caps"><h3>5. Main caps</h3><p>The other half of each bearing, bolted on.</p><button type="button" data-goto="5">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_06.jpg" width="760" height="737" loading="lazy" alt="Pistons go in"><h3>6. Pistons go in</h3><p>From the top, with each rod bolted around its crank throw.</p><button type="button" data-goto="6">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_07.jpg" width="760" height="645" loading="lazy" alt="Covers, pans and flywheel"><h3>7. Covers, pans and flywheel</h3><p>The bottom half is closed.</p><button type="button" data-goto="7">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_08.jpg" width="728" height="708" loading="lazy" alt="Head gasket"><h3>8. Head gasket</h3><p>1 mm thick, with a hole for every cylinder, bolt and coolant passage.</p><button type="button" data-goto="8">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_09.jpg" width="652" height="736" loading="lazy" alt="Cylinder head"><h3>9. Cylinder head</h3><p>All 24 valves are already in it. 14 bolts hold it down.</p><button type="button" data-goto="9">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_10.jpg" width="708" height="732" loading="lazy" alt="Camshafts"><h3>10. Camshafts</h3><p>Two of them, each held by seven caps.</p><button type="button" data-goto="10">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_11.jpg" width="696" height="692" loading="lazy" alt="Timing belt"><h3>11. Timing belt</h3><p>Set so cylinder 1 is at the top and about to fire.</p><button type="button" data-goto="11">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_12.jpg" width="696" height="692" loading="lazy" alt="Spark plugs and coils"><h3>12. Spark plugs and coils</h3><p>Down the middle, between the cams.</p><button type="button" data-goto="12">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_13.jpg" width="696" height="724" loading="lazy" alt="Cam covers"><h3>13. Cam covers</h3><p>They seal the oil in around the cams.</p><button type="button" data-goto="13">Show this step in 3D</button></li>
+        <li><img src="images/2jz/step_14.jpg" width="760" height="693" loading="lazy" alt="Manifolds and turbos"><h3>14. Manifolds and turbos</h3><p>And it is finished.</p><button type="button" data-goto="14">Show this step in 3D</button></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2>The numbers behind it</h2>
+      <p>I started from Toyota's 1997 Supra repair manual. Anything I couldn't find in print is marked as my own.</p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">What</th><th scope="col" class="num">This model</th><th scope="col">Where it comes from</th></tr></thead>
+        <tbody>
+          <tr><td>Bore</td><td class="num">86 mm</td><td>Toyota manual</td></tr>
+          <tr><td>Stroke</td><td class="num">86 mm</td><td>Published 2JZ-GTE size</td></tr>
+          <tr><td>Engine size</td><td class="num">2,997 cc</td><td>Calculated from bore and stroke. Published figure is 2,997 cc</td></tr>
+          <tr><td>Connecting rod length</td><td class="num">142 mm</td><td>MAHLE piston data sheet</td></tr>
+          <tr><td>Block height</td><td class="num">219 mm</td><td>Half the stroke + rod + piston height. An aftermarket parts maker lists the same</td></tr>
+          <tr><td>Main journals and crank pins</td><td class="num">62 and 52 mm</td><td>Toyota manual</td></tr>
+          <tr><td>Compression ratio</td><td class="num">8.5 : 1</td><td>Published. I sized the piston dish to hit it</td></tr>
+          <tr><td>Valves</td><td class="num">33.6 and 29 mm</td><td>Published sizes. Stems, lengths and lobe heights are from the Toyota manual</td></tr>
+          <tr><td>Valve timing</td><td class="num">3 / 50 / 52 / 4 degrees</td><td>Published: intake opens and shuts, exhaust opens and shuts</td></tr>
+          <tr><td>Firing order</td><td class="num">1-5-3-6-2-4</td><td>Published</td></tr>
+          <tr><td>Cylinder spacing</td><td class="num">94 mm</td><td>My own. I could not find it in print</td></tr>
+          <tr><td>Timing belt</td><td class="num">142 teeth</td><td>My own. 48 teeth on each cam and 24 on the crank give half speed</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="block">
+      <h2>How it was checked</h2>
+      <ol class="steps three">
+        <li><h3>Nothing collides</h3><p>SolidWorks found no clashes with all 441 pieces in place, or at 48 positions through a full cycle. When I slipped the timing belt by three teeth on purpose, valves hit pistons, so the check does catch problems.</p></li>
+        <li><h3>It moves by itself</h3><p>Turn only the crankshaft in the finished assembly and all the pistons, rods, cams and valves follow, within 0.01 mm of where the maths says they should be.</p></li>
+        <li><h3>The size and squeeze are right</h3><p>SolidWorks measured the space inside cylinder 1 from the solid parts: 499.6 cc from top to bottom, and 8.46 : 1 compression against a target of 8.5.</p></li>
+        <li><h3>The timing matches Toyota's</h3><p>The repair manual lists which valves should be loose with cylinder 1 at the top. My cams leave exactly the same 12 loose, and the other 12 one turn later.</p></li>
+        <li><h3>The pistons balance</h3><p>Added together, the shaking forces of six equal pistons cancel to zero. The crankshaft's centre of weight is 0.004 mm off its axis.</p></li>
+      </ol>
+      <a class="button" href="https://github.com/Vsuri3/2jz-engine">Get the SolidWorks files</a>
+    </section>
+
+    <section class="block">
+      <h2>What it can't do yet</h2>
+      <ul class="plain">
+        <li>It isn't an exact copy. Toyota doesn't publish the full drawings, so the castings, manifolds, turbos, belt teeth, bolt lengths and cylinder spacing are my own.</li>
+        <li>Some things are missing: the oil and water pumps, oil passages, fuel injectors, sensors, throttle, pipes and wiring. The real turbos are also joined by valves so one starts before the other, and mine aren't.</li>
+        <li>The gap between cam and valve is set to zero. A real one is about 0.2 mm, but zero lets SolidWorks keep each valve touching its cam.</li>
+        <li>It hasn't been stress-tested, and threads aren't modelled. It shows how the engine moves and fits, not how strong it is.</li>
+      </ul>
+    </section>    <ul class="tags" aria-label="Made with"><li>SolidWorks</li><li>SolidWorks API</li><li>C#</li><li>three.js</li></ul>
+    <a class="next" href="rotary.html"><span>Next project</span><b>RX-7 rotary engine</b><span>The rival from Mazda. No pistons and no valves at all.</span></a>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Vansh Suri, London, Ontario</span>
+      <a href="mailto:surivansh2008@gmail.com">surivansh2008@gmail.com</a>
+    </div>
+  </footer>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script src="models/2jz.js"></script>
+  <script type="module" src="2jz.js"></script>
+</body>
+</html>
